@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Inicio</title>
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+  <header>
+    <h1><!-- TODO: nombre de la empresa --></h1>
+  </header>
+  <main>
+    <!-- Bloque F: formulario de contacto -->
+    <form id="formulario-contacto" novalidate>
+      <label for="nombre">Nombre</label>
+      <input type="text" id="nombre" name="nombre" required>
+      <label for="email">Correo electrónico</label>
+      <input type="email" id="email" name="email" required>
+      <label for="mensaje">Mensaje</label>
+      <textarea id="mensaje" name="mensaje" required></textarea>
+      <label>
+        <input type="checkbox" id="privacidad" name="privacidad" required>
+        Acepto la <a href="privacidad.html">política de privacidad</a>
+      </label>
+      <button type="submit">Enviar</button>
+    </form>
+  </main>
+  <footer>
+    <a href="aviso-legal.html">Aviso legal</a> |
+    <a href="privacidad.html">Privacidad</a> |
+    <a href="cookies.html">Cookies</a>
+  </footer>
+  <script src="js/consentimiento.js"></script>
+  <script src="js/formulario.js"></script>
+</body>
+</html>

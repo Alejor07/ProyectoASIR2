@@ -1,0 +1,1 @@
+# G. Ejercicio de derechos
