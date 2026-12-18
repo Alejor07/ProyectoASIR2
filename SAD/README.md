@@ -1,6 +1,6 @@
 # Carpeta del apartado de SAD del proyecto
 
-Web publicada: <!-- TODO: enlace a la web publicada -->
+Web publicada: https://alejor07.github.io/ProyectoASIR2/SAD/
 
 ## Equipo
 
