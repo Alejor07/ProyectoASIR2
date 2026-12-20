@@ -1,0 +1,43 @@
+# ============================================================
+# Configuración común de los scripts de ASO de ryenyt
+# Copiar a /etc/ryenyt/ryenyt.conf en el servidor y ajustar.
+#
+# NUNCA poner aquí contraseñas, claves de AWS ni tokens.
+# La contraseña de la base de datos va en un archivo aparte
+# con permisos 600: /etc/ryenyt/mysql.cnf
+# ============================================================
+
+# --- Copias de seguridad (3.2) ---
+# Carpeta con el contenido web que se copia.
+WEB_DIR="/var/www/html"
+# Nombre de la base de datos de la aplicación.
+DB_NOMBRE="ryenyt"
+# Archivo con usuario y contraseña de MySQL (permisos 600).
+DB_CREDENCIALES="/etc/ryenyt/mysql.cnf"
+# Dónde se guardan las copias en el servidor.
+COPIAS_DIR="/var/backups/ryenyt"
+# Copias que se conservan; las más antiguas se borran.
+COPIAS_CONSERVAR=7
+# Bucket S3 opcional para guardar una copia fuera del servidor.
+# Vacío = no se sube a S3.
+COPIAS_BUCKET_S3=""
+
+# --- Comprobación del sistema (3.3 y 4.4) ---
+# Proceso del servidor web que debe estar vivo (apache2 o nginx).
+PROCESO_WEB="apache2"
+# Umbrales de uso de disco en porcentaje: aviso y crítico.
+DISCO_AVISO=80
+DISCO_CRITICO=90
+# Puertos TCP permitidos en escucha (lista de lo permitido, 4.4).
+# Vacío = no se comprueban puertos.
+PUERTOS_PERMITIDOS="22 80 443"
+
+# --- Apagador (3.4) ---
+# Etiquetas que identifican SOLO nuestras instancias.
+ETIQUETA_EQUIPO="ryenyt"
+ETIQUETA_ENTORNO="lab"
+# Precio estimado por hora de una instancia, en euros, para
+# calcular el ahorro del resumen. Ajustar al tipo real.
+PRECIO_HORA_EUR="0.02"
+# Horas que el entorno queda apagado cada noche.
+HORAS_APAGADO=9.5
