@@ -49,6 +49,20 @@ Permisos mínimos del rol IAM del apagador:
 - [Uso de la IA](docs/uso_de_la_ia.md): para qué se ha usado en cada
   apartado, como pide el enunciado.
 
+## Estado actual (20 de diciembre de 2026)
+
+- [x] Fase 1 preparada: librería común, copias y restauración,
+  comprobación por `/proc`, apagador por etiquetas, cron con plan de
+  tareas y user_data sin secretos.
+- [x] Fase 2 preparada: Lambda por etiquetas, override de systemd,
+  configuración de CloudWatch, puertos permitidos y montaje de EFS.
+- [ ] Repartir los apartados entre los miembros del equipo.
+- [ ] Probarlo en las instancias AWS reales: ajustar el proceso web
+  (apache2 o nginx), el precio por hora del ahorro estimado y el
+  bucket S3 de las copias si se usa.
+- [ ] Guardar las evidencias de cada apartado en `evidencias/`, según
+  la [lista de evidencias](docs/evidencias.md).
+
 ## Normas que seguimos en AWS
 
 - Etiquetas en todo: `Entorno=lab` y `Equipo=RyeNyt`.

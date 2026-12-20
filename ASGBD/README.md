@@ -40,8 +40,12 @@ Con el usuario maestro de la RDS, en este orden: `01` → `02` → `03` → `04`
 
 Antes de ejecutar el script 02 hay que sustituir la IP de ejemplo `10.0.1.50` por la IP privada real de la máquina de administración (también en el script 04) y guardar las contraseñas generadas en un gestor de contraseñas, sin capturarlas ni subirlas al repositorio.
 
-## Estado y pendientes
+## Estado y pendientes (20 de diciembre de 2026)
 
+- [x] Scripts SQL completos y depurados: tablas y datos, roles y
+  usuarios, vistas y cambios y bajas.
+- [x] Memoria de la base de datos completa, con matriz de permisos y
+  configuración de la RDS.
 - [ ] Anotar qué miembro se encarga de cada función (en la memoria y en el registro individual).
 - [ ] Crear la instancia RDS MySQL 8 (subred privada, sin acceso público, grupo de seguridad solo desde la máquina de administración, grupo de parámetros propio) y ejecutar los scripts.
 - [ ] Guardar las capturas de evidencias en `docs/capturas/` (lista en el apartado 6 de la memoria).
