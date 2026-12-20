@@ -1,12 +1,12 @@
 # B · Inventario de datos y registro de tratamientos
 
-> Todos los datos de este documento y del CSV son **ficticios**. El registro se elabora conforme al artículo 30 RGPD y debe mantenerse actualizado: cada vez que ryenyt inicie un tratamiento nuevo o cambie uno existente, hay que anotarlo aquí y revisar si la [política de privacidad](../privacidad.html) sigue coincidiendo.
+> Todos los datos de este documento y del CSV son **ficticios**. El registro se elabora conforme al artículo 30 RGPD y debe mantenerse actualizado: cada vez que RyeNyt inicie un tratamiento nuevo o cambie uno existente, hay que anotarlo aquí y revisar si la [política de privacidad](../privacidad.html) sigue coincidiendo.
 
-**Responsable del tratamiento:** Ryenyt, S.L., Calle de la Innovación 12, 09007 Burgos. Contacto de protección de datos: privacidad@ryenyt-ejemplo.es. No hay delegado de protección de datos designado, por los motivos razonados en el [bloque A](A_empresa_y_figuras.md).
+**Responsable del tratamiento:** RyeNyt, S.L., Calle de la Innovación 12, 09007 Burgos. Contacto de protección de datos: privacidad@ryenyt-ejemplo.es. No hay delegado de protección de datos designado, por los motivos razonados en el [bloque A](A_empresa_y_figuras.md).
 
 ## 1. Inventario de datos personales
 
-Antes de registrar los tratamientos conviene saber qué datos entran en ryenyt, de dónde salen y dónde se guardan:
+Antes de registrar los tratamientos conviene saber qué datos entran en RyeNyt, de dónde salen y dónde se guardan:
 
 | Dato | De quién | Origen | Dónde se guarda | Para qué |
 |---|---|---|---|---|
@@ -120,7 +120,7 @@ Columnas que **no** se incluyen, a propósito:
 - **Teléfono:** no se necesita para calificar música ni para acceder a la cuenta. La plantilla inicial del CSV lo traía y se ha eliminado por minimización.
 - **Nombre y apellidos reales, DNI y dirección:** no son necesarios para el servicio; el nombre de usuario basta.
 - **Contraseña:** nunca se guarda en claro ni en un CSV; en la aplicación real se guardaría solo su hash en la base de datos.
-- **Datos de pago:** los cobraría una pasarela de pago como encargada; ryenyt no necesita guardar tarjetas.
+- **Datos de pago:** los cobraría una pasarela de pago como encargada; RyeNyt no necesita guardar tarjetas.
 - **Fecha de nacimiento:** para comprobar la edad mínima basta una declaración al registrarse, sin guardar la fecha exacta.
 
 Todos los correos usan el dominio `ejemplo.es` y los nombres de usuario son inventados, para que ningún dato del CSV corresponda a una persona real.

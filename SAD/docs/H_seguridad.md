@@ -1,12 +1,12 @@
 # H · Seguridad y normas de gestión
 
-> Este documento describe las medidas de seguridad de ryenyt conforme al artículo 32 RGPD, el control de acceso a la base de datos, las medidas previstas en AWS y la comparación entre ISO/IEC 27001 y el Esquema Nacional de Seguridad (ENS). Las medidas de cada tratamiento del [registro del bloque B](B_registro_tratamientos.md) se resumen al final.
+> Este documento describe las medidas de seguridad de RyeNyt conforme al artículo 32 RGPD, el control de acceso a la base de datos, las medidas previstas en AWS y la comparación entre ISO/IEC 27001 y el Esquema Nacional de Seguridad (ENS). Las medidas de cada tratamiento del [registro del bloque B](B_registro_tratamientos.md) se resumen al final.
 
 ## 1. Seguridad según el artículo 32 RGPD
 
-El artículo 32 RGPD no impone una lista cerrada de medidas: pide medidas técnicas y organizativas apropiadas al riesgo, teniendo en cuenta el estado de la técnica, los costes y la naturaleza de los datos. Para ryenyt, que trata cuentas de usuario, calificaciones, correos y, en su gestión interna, salarios e IBAN, las medidas son:
+El artículo 32 RGPD no impone una lista cerrada de medidas: pide medidas técnicas y organizativas apropiadas al riesgo, teniendo en cuenta el estado de la técnica, los costes y la naturaleza de los datos. Para RyeNyt, que trata cuentas de usuario, calificaciones, correos y, en su gestión interna, salarios e IBAN, las medidas son:
 
-| Medida del art. 32 | Cómo se aplica en ryenyt |
+| Medida del art. 32 | Cómo se aplica en RyeNyt |
 |---|---|
 | Seudonimización y cifrado (32.1.a) | Contraseñas guardadas solo con hash, nunca en claro. HTTPS en toda la web y la aplicación, de modo que los datos viajan cifrados. Copias de seguridad cifradas. Los informes para sellos y artistas se elaboran con datos agregados y anónimos. |
 | Confidencialidad, integridad, disponibilidad y resiliencia (32.1.b) | Acceso por roles con mínimo privilegio, segundo factor en cuentas de administración, registros de acceso y actualizaciones de seguridad. La web es estática y no recoge datos, lo que reduce la superficie de ataque. |
@@ -22,11 +22,11 @@ Medidas organizativas que completan las técnicas:
 
 ### Brechas de seguridad
 
-Si ocurre una violación de la seguridad de los datos personales, ryenyt la notificará a la Agencia Española de Protección de Datos en un plazo máximo de **72 horas** desde que tenga constancia, salvo que sea improbable que suponga un riesgo para los derechos de las personas (art. 33 RGPD). Si el riesgo es alto, también se comunicará a los usuarios afectados en lenguaje claro (art. 34). Toda brecha, se notifique o no, quedará documentada internamente con sus hechos, efectos y medidas adoptadas.
+Si ocurre una violación de la seguridad de los datos personales, RyeNyt la notificará a la Agencia Española de Protección de Datos en un plazo máximo de **72 horas** desde que tenga constancia, salvo que sea improbable que suponga un riesgo para los derechos de las personas (art. 33 RGPD). Si el riesgo es alto, también se comunicará a los usuarios afectados en lenguaje claro (art. 34). Toda brecha, se notifique o no, quedará documentada internamente con sus hechos, efectos y medidas adoptadas.
 
 ## 2. Control de acceso a la base de datos
 
-La base de datos interna de ryenyt —departamentos, empleados, clientes musicales y proyectos— se protege con el diseño del módulo ASGBD, que es la aplicación práctica del mínimo privilegio:
+La base de datos interna de RyeNyt —departamentos, empleados, clientes musicales y proyectos— se protege con el diseño del módulo ASGBD, que es la aplicación práctica del mínimo privilegio:
 
 - **Un rol por función:** Administración, Comercial, Técnico y Dirección, cada uno con sus usuarios con nombre de persona y el rol activado por defecto.
 - **Lectura solo sobre vistas:** nadie lee las tablas directamente. Las vistas ocultan columnas sensibles —salarios, DNI e IBAN— y filtran filas, de modo que cada comercial ve solo sus clientes y cada técnico solo sus proyectos.
@@ -51,7 +51,7 @@ Cuando el proyecto pase a AWS, la infraestructura aplicará estas medidas, que y
 | Actualizaciones | Grupo de parámetros propio y mantenimiento programado de la instancia RDS. |
 | Secretos | Contraseñas generadas sin escribirlas en scripts (`IDENTIFIED BY RANDOM PASSWORD`) y guardadas fuera del repositorio. |
 
-La responsabilidad es compartida: AWS protege la infraestructura física y la plataforma, y ryenyt es responsable de la configuración, las cuentas, los permisos y los datos que sube.
+La responsabilidad es compartida: AWS protege la infraestructura física y la plataforma, y RyeNyt es responsable de la configuración, las cuentas, los permisos y los datos que sube.
 
 ## 4. ISO/IEC 27001 frente a ENS
 
@@ -63,7 +63,7 @@ La responsabilidad es compartida: AWS protege la infraestructura física y la pl
 | Certificación | Voluntaria, emitida por entidades certificadoras acreditadas | Conformidad obligatoria para su ámbito, con auditorías según la categoría |
 | Relación con el RGPD | Ayuda a demostrar las medidas del art. 32, pero no sustituye al RGPD | También ayuda a cumplir el art. 32 en el sector público |
 
-**Qué le conviene a ryenyt:** como empresa privada que no presta servicios a la Administración, el ENS no le es obligatorio. La referencia útil es **ISO/IEC 27001** como guía de buenas prácticas: aunque certificarse sería desproporcionado para una empresa pequeña que empieza, su enfoque de analizar riesgos, aplicar controles y revisar periódicamente es el mismo que pide el artículo 32 RGPD. Si algún día ryenyt trabajara para una administración pública, tendría que adaptarse al ENS en la categoría que correspondiera al servicio.
+**Qué le conviene a RyeNyt:** como empresa privada que no presta servicios a la Administración, el ENS no le es obligatorio. La referencia útil es **ISO/IEC 27001** como guía de buenas prácticas: aunque certificarse sería desproporcionado para una empresa pequeña que empieza, su enfoque de analizar riesgos, aplicar controles y revisar periódicamente es el mismo que pide el artículo 32 RGPD. Si algún día RyeNyt trabajara para una administración pública, tendría que adaptarse al ENS en la categoría que correspondiera al servicio.
 
 ## 5. Medidas por tratamiento
 

@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # ============================================================
-# ASO 3.1 · Librería común de scripts de ryenyt
+# ASO 3.1 · Librería común de scripts de RyeNyt
 #
 # Todos los scripts del equipo cargan esta librería para:
 #   - registrar mensajes con el mismo formato y en el mismo sitio

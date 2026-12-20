@@ -9,7 +9,7 @@ decisiones para poder repetirlos y explicarlos.
    [`../fase2/lambda/apagador_lambda.py`](../fase2/lambda/apagador_lambda.py).
 2. Rol IAM de la función, con permisos mínimos: `ec2:DescribeInstances`
    y `ec2:StartInstances` / `ec2:StopInstances` solo sobre instancias
-   con las etiquetas `Equipo=ryenyt` y `Entorno=lab`. Sin claves.
+   con las etiquetas `Equipo=RyeNyt` y `Entorno=lab`. Sin claves.
 3. En EventBridge Scheduler, dos programaciones de lunes a viernes:
    - 22:00, entrada `{"accion": "apagar"}`.
    - 07:30, entrada `{"accion": "encender"}`.
@@ -26,7 +26,7 @@ localiza las instancias por etiquetas, no por identificadores fijos.
 1. El agente de CloudWatch ya queda instalado desde el user_data de la
    fase 1. Se configura con
    [`../fase2/cloudwatch/agente-cloudwatch.json`](../fase2/cloudwatch/agente-cloudwatch.json),
-   que publica en el espacio de nombres `ryenyt` el número de procesos
+   que publica en el espacio de nombres `RyeNyt` el número de procesos
    del servidor web y el uso de disco de cada servidor.
 2. La instancia trabaja con un rol IAM con permiso para publicar
    métricas (`CloudWatchAgentServerPolicy`), sin claves.

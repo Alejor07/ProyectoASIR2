@@ -1,4 +1,4 @@
-# Plan de tareas programadas de ryenyt (ASO 3.5)
+# Plan de tareas programadas de RyeNyt (ASO 3.5)
 
 Horario de trabajo del entorno de pruebas: **lunes a viernes de 07:30 a
 22:00**. Fuera de ese horario el entorno está apagado para no pagar por

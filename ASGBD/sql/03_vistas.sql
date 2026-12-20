@@ -262,7 +262,7 @@ GRANT SELECT ON ryenyt.v_proyectos_detalle        TO 'rol_direccion';
 -- ------------------------------------------------------------
 -- Comprobación (con el usuario maestro)
 -- ------------------------------------------------------------
-SHOW FULL TABLES IN ryenyt WHERE TABLE_TYPE LIKE 'VIEW';
+SHOW FULL TABLES IN RyeNyt WHERE TABLE_TYPE LIKE 'VIEW';
 SHOW GRANTS FOR 'rol_administracion';
 SHOW GRANTS FOR 'rol_comercial';
 SHOW GRANTS FOR 'rol_tecnico';

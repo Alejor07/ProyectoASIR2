@@ -1,13 +1,13 @@
 -- ============================================================
 -- ASGBD · Tarea 1: estructura e inserción de datos
--- Base de datos: Ryenyt, S.L. (empresa ficticia de calificación de música)
+-- Base de datos: RyeNyt, S.L. (empresa ficticia de calificación de música)
 -- Script completo y reejecutable desde cero para MySQL 8 (AWS RDS).
 -- Todos los datos personales y bancarios son inventados.
 -- Contenido: 5 departamentos, 12 empleados, 15 clientes y 20 proyectos.
 -- OJO: al reejecutarlo se borra y se recrea la base de datos «ryenyt».
 -- ============================================================
 
-DROP DATABASE IF EXISTS ryenyt;
+DROP DATABASE IF EXISTS RyeNyt;
 CREATE DATABASE ryenyt
     CHARACTER SET utf8mb4
     COLLATE utf8mb4_unicode_ci;

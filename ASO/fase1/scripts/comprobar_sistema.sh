@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # ============================================================
-# ASO 3.3 y 4.4 · Comprobación del sistema de ryenyt
+# ASO 3.3 y 4.4 · Comprobación del sistema de RyeNyt
 #
 # Sigue la convención de las herramientas de monitorización:
 # escribe UNA sola línea con el resultado y termina con un

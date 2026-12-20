@@ -2,11 +2,11 @@
 
 > Todos los datos de esta base de datos son **inventados**. No hay contraseñas, claves ni datos de personas reales en el repositorio, en los scripts ni en las capturas.
 >
-> **Pendiente de confirmar con el equipo:** falta anotar qué miembro se encarga de cada función. El nombre de la empresa, **ryenyt**, ya está unificado con el resto de módulos del proyecto intermodular.
+> **Pendiente de confirmar con el equipo:** falta anotar qué miembro se encarga de cada función. El nombre de la empresa, **RyeNyt**, ya está unificado con el resto de módulos del proyecto intermodular.
 
 ## 1. Descripción de la empresa y sus funciones
 
-La empresa ficticia es **Ryenyt, S.L.**, la empresa de **ryenyt**, una aplicación de calificación de música: los usuarios puntúan y reseñan canciones y álbumes, consultan rankings de la comunidad y descubren música nueva. Sus clientes son sellos, artistas, festivales, salas, medios y otros negocios musicales que contratan fichas verificadas, informes de calificaciones y campañas de descubrimiento. Su base de datos interna, `ryenyt`, guarda los departamentos, los empleados, los clientes y los proyectos que se realizan para cada cliente.
+La empresa ficticia es **RyeNyt, S.L.**, la empresa de **RyeNyt**, una aplicación de calificación de música: los usuarios puntúan y reseñan canciones y álbumes, consultan rankings de la comunidad y descubren música nueva. Sus clientes son sellos, artistas, festivales, salas, medios y otros negocios musicales que contratan fichas verificadas, informes de calificaciones y campañas de descubrimiento. Su base de datos interna, `ryenyt`, guarda los departamentos, los empleados, los clientes y los proyectos que se realizan para cada cliente.
 
 Las funciones de la empresa, cada una con necesidades de datos distintas, son:
 

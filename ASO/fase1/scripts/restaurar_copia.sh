@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # ============================================================
-# ASO 3.2 · Restauración de una copia de seguridad de ryenyt
+# ASO 3.2 · Restauración de una copia de seguridad de RyeNyt
 #
 # Uso:
 #   restaurar_copia.sh [carpeta_de_la_copia]

@@ -1,9 +1,9 @@
 # ASO · Administración de sistemas operativos
 
-Proyecto intermodular de **ryenyt**, empresa de calificación de música.
+Proyecto intermodular de **RyeNyt**, empresa de calificación de música.
 Equipo: Alejo Ruiz, Natalia Arce, Mateo Gutiérrez y Simón Jiménez.
 
-La infraestructura que montamos es el **entorno de pruebas** de ryenyt:
+La infraestructura que montamos es el **entorno de pruebas** de RyeNyt:
 se apaga fuera del horario de trabajo (lunes a viernes, de 07:30 a
 22:00) y, a la vez, tiene copias, monitorización y alta disponibilidad,
 porque es ahí donde se comprueba que todo funciona antes de llevarlo a
@@ -37,7 +37,7 @@ Permisos mínimos del rol IAM del apagador:
 
 ## Documentación
 
-- [Decisiones de ryenyt](docs/decisiones.md): horarios, copias, umbrales
+- [Decisiones de RyeNyt](docs/decisiones.md): horarios, copias, umbrales
   y permisos, con el porqué de cada elección.
 - [Plan de tareas](docs/plan_de_tareas.md): qué se ejecuta, cuándo, con
   qué usuario, por qué en ese momento, qué pasa si falla y dónde queda
@@ -51,7 +51,7 @@ Permisos mínimos del rol IAM del apagador:
 
 ## Normas que seguimos en AWS
 
-- Etiquetas en todo: `Entorno=lab` y `Equipo=ryenyt`.
+- Etiquetas en todo: `Entorno=lab` y `Equipo=RyeNyt`.
 - Ninguna clave ni contraseña en scripts, user_data ni en este
   repositorio; las instancias trabajan con roles IAM.
 - Mínimo privilegio en cada rol.

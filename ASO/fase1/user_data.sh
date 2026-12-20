@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # ============================================================
-# ASO 3.6 · Script de arranque (user_data) de ryenyt
+# ASO 3.6 · Script de arranque (user_data) de RyeNyt
 #
 # Una instancia nueva queda preparada sin que nadie entre en
 # ella: scripts y librería instalados, configuración, tareas
@@ -18,7 +18,7 @@
 # ============================================================
 set -euo pipefail
 exec > /var/log/ryenyt-user-data.log 2>&1
-echo "=== user_data de ryenyt: $(date '+%Y-%m-%d %H:%M:%S') ==="
+echo "=== user_data de RyeNyt: $(date '+%Y-%m-%d %H:%M:%S') ==="
 
 export DEBIAN_FRONTEND=noninteractive
 apt-get update -y

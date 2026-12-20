@@ -2,16 +2,16 @@
 
 > Todos los datos de la empresa son **ficticios**. Este documento describe la empresa del proyecto intermodular y las figuras que intervienen en el tratamiento de datos personales de su web y su aplicación.
 
-## 1. La empresa: ryenyt
+## 1. La empresa: RyeNyt
 
-**ryenyt** es una aplicación de calificación de música. Los usuarios registrados puntúan canciones y álbumes, escriben reseñas, consultan los rankings de la comunidad y descubren música nueva a partir de las valoraciones de otros usuarios con gustos parecidos.
+**RyeNyt** es una aplicación de calificación de música. Los usuarios registrados puntúan canciones y álbumes, escriben reseñas, consultan los rankings de la comunidad y descubren música nueva a partir de las valoraciones de otros usuarios con gustos parecidos.
 
-Además del servicio a usuarios, ryenyt ofrece a sellos discográficos, artistas, festivales, salas de conciertos y medios musicales fichas verificadas, informes agregados de calificaciones y campañas de descubrimiento de artistas. Esos clientes son las empresas que aparecen en la base de datos interna del módulo ASGBD.
+Además del servicio a usuarios, RyeNyt ofrece a sellos discográficos, artistas, festivales, salas de conciertos y medios musicales fichas verificadas, informes agregados de calificaciones y campañas de descubrimiento de artistas. Esos clientes son las empresas que aparecen en la base de datos interna del módulo ASGBD.
 
 | Dato | Valor |
 |---|---|
-| Denominación social | Ryenyt, S.L. |
-| Nombre comercial | ryenyt |
+| Denominación social | RyeNyt, S.L. |
+| Nombre comercial | RyeNyt |
 | NIF | B00000000 |
 | Domicilio | Calle de la Innovación 12, 09007 Burgos |
 | Correo de contacto | contacto@ryenyt-ejemplo.es |
@@ -24,9 +24,9 @@ Estos mismos datos son los que aparecen en el [aviso legal](../aviso-legal.html)
 
 La empresa se organiza en cinco departamentos: Plataforma y Datos, Desarrollo, Comercial y Alianzas, Administración y Dirección. La estructura interna, los empleados y los clientes se detallan en la base de datos del módulo ASGBD.
 
-### Qué datos personales trata ryenyt
+### Qué datos personales trata RyeNyt
 
-De forma resumida, ryenyt trata estos datos personales:
+De forma resumida, RyeNyt trata estos datos personales:
 
 - **Usuarios de la aplicación:** nombre de usuario, correo electrónico, calificaciones y reseñas, para prestar el servicio y elaborar rankings.
 - **Contactos y colaboraciones:** nombre, correo y mensaje de artistas, sellos y medios que escriben por el formulario.
@@ -39,7 +39,7 @@ El detalle de cada tratamiento, con su base legal y plazo de conservación, est�
 
 ## 2. Normativa aplicable
 
-| Norma | Qué regula en ryenyt | Artículos que aplicamos |
+| Norma | Qué regula en RyeNyt | Artículos que aplicamos |
 |---|---|---|
 | **RGPD** — Reglamento (UE) 2016/679, General de Protección de Datos | Todo el tratamiento de datos personales de usuarios, contactos, empleados y clientes | Art. 5 (principios), art. 6 (bases legales), art. 12-22 (derechos), art. 13 (información al recoger datos), art. 25 (protección de datos desde el diseño), art. 28 (encargados), art. 30 (registro de tratamientos), art. 32 (seguridad), art. 33-34 (notificación de brechas), art. 37 (delegado de protección de datos) |
 | **LOPDGDD** — Ley Orgánica 3/2018, de Protección de Datos Personales y garantía de los derechos digitales | Adapta el RGPD en España y añade derechos digitales | Art. 11 (información por capas en formularios), art. 34 (supuestos en los que es obligatorio el delegado), derechos digitales del título X |
@@ -50,13 +50,13 @@ El detalle de cada tratamiento, con su base legal y plazo de conservación, est�
 
 ### Responsable del tratamiento
 
-El responsable es **Ryenyt, S.L.**, porque es quien decide los fines y los medios del tratamiento: decide qué datos pide a los usuarios, para qué los usa (calificaciones, rankings, recomendaciones) y cómo se guardan. Sus obligaciones principales son cumplir los principios del artículo 5 RGPD (licitud, lealtad, transparencia, minimización, exactitud, limitación del plazo y confidencialidad), informar a los usuarios (art. 13), atender sus derechos (art. 12-22) y aplicar medidas de seguridad (art. 32).
+El responsable es **RyeNyt, S.L.**, porque es quien decide los fines y los medios del tratamiento: decide qué datos pide a los usuarios, para qué los usa (calificaciones, rankings, recomendaciones) y cómo se guardan. Sus obligaciones principales son cumplir los principios del artículo 5 RGPD (licitud, lealtad, transparencia, minimización, exactitud, limitación del plazo y confidencialidad), informar a los usuarios (art. 13), atender sus derechos (art. 12-22) y aplicar medidas de seguridad (art. 32).
 
-No hay corresponsables (art. 26 RGPD): ninguna otra empresa decide junto a ryenyt los fines del tratamiento. Los sellos y artistas clientes reciben informes agregados y anónimos, no datos personales de los usuarios.
+No hay corresponsables (art. 26 RGPD): ninguna otra empresa decide junto a RyeNyt los fines del tratamiento. Los sellos y artistas clientes reciben informes agregados y anónimos, no datos personales de los usuarios.
 
 ### Encargados del tratamiento (art. 28 RGPD)
 
-Los encargados tratan datos personales por cuenta de ryenyt y siguiendo sus instrucciones. Con cada uno debe existir un contrato de encargo con el contenido del artículo 28.3 RGPD: objeto, duración, naturaleza y finalidad del tratamiento, tipos de datos, confidencialidad, medidas de seguridad, ayuda con los derechos de los usuarios y devolución o supresión de los datos al terminar el servicio.
+Los encargados tratan datos personales por cuenta de RyeNyt y siguiendo sus instrucciones. Con cada uno debe existir un contrato de encargo con el contenido del artículo 28.3 RGPD: objeto, duración, naturaleza y finalidad del tratamiento, tipos de datos, confidencialidad, medidas de seguridad, ayuda con los derechos de los usuarios y devolución o supresión de los datos al terminar el servicio.
 
 | Encargado | Servicio | Datos que trata | Cuándo |
 |---|---|---|---|
@@ -67,7 +67,7 @@ La analítica de la web es simulada y propia, así que de momento no hay proveed
 
 ### Destinatarios y cesiones
 
-ryenyt no cede datos personales a terceros salvo obligación legal. Los informes para sellos, artistas y festivales se elaboran con datos agregados, de los que no se puede identificar a ningún usuario.
+RyeNyt no cede datos personales a terceros salvo obligación legal. Los informes para sellos, artistas y festivales se elaboran con datos agregados, de los que no se puede identificar a ningún usuario.
 
 ### Transferencias internacionales
 
@@ -75,20 +75,20 @@ GitHub y AWS pueden tratar datos en Estados Unidos. Esas transferencias se ampar
 
 ### Los usuarios
 
-Los usuarios de ryenyt son los interesados: las personas a las que se refieren los datos. Pueden ejercer los derechos de acceso, rectificación, supresión, oposición, limitación y portabilidad escribiendo a privacidad@ryenyt-ejemplo.es, como se detalla en la política de privacidad y en el ejercicio de derechos del bloque G.
+Los usuarios de RyeNyt son los interesados: las personas a las que se refieren los datos. Pueden ejercer los derechos de acceso, rectificación, supresión, oposición, limitación y portabilidad escribiendo a privacidad@ryenyt-ejemplo.es, como se detalla en la política de privacidad y en el ejercicio de derechos del bloque G.
 
 ## 4. Delegado de protección de datos
 
-ryenyt **no ha designado delegado de protección de datos porque no está obligada a ello**.
+RyeNyt **no ha designado delegado de protección de datos porque no está obligada a ello**.
 
 El artículo 37.1 RGPD obliga a designarlo cuando el tratamiento lo lleva a cabo una autoridad pública, cuando la actividad principal consiste en operaciones que requieren una observación habitual y sistemática de interesados a gran escala, o cuando la actividad principal consiste en tratar a gran escala categorías especiales de datos (salud, ideología, datos biométricos, etc.). El artículo 34 LOPDGDD añade una lista de supuestos en España, como entidades de crédito, aseguradoras, centros sanitarios o empresas de seguridad privada.
 
-ryenyt no encaja en ninguno de esos supuestos: es una empresa privada pequeña, no trata categorías especiales de datos y su actividad principal es prestar un servicio de calificación de música, no observar sistemáticamente el comportamiento de las personas a gran escala. Las recomendaciones se calculan a partir de las notas que el propio usuario introduce voluntariamente.
+RyeNyt no encaja en ninguno de esos supuestos: es una empresa privada pequeña, no trata categorías especiales de datos y su actividad principal es prestar un servicio de calificación de música, no observar sistemáticamente el comportamiento de las personas a gran escala. Las recomendaciones se calculan a partir de las notas que el propio usuario introduce voluntariamente.
 
-Aun así, ryenyt mantiene un correo específico de protección de datos, privacidad@ryenyt-ejemplo.es, para atender consultas y derechos. Si la aplicación creciera hasta tratar datos de usuarios a gran escala, habría que revisar esta decisión y valorar la designación voluntaria de un delegado.
+Aun así, RyeNyt mantiene un correo específico de protección de datos, privacidad@ryenyt-ejemplo.es, para atender consultas y derechos. Si la aplicación creciera hasta tratar datos de usuarios a gran escala, habría que revisar esta decisión y valorar la designación voluntaria de un delegado.
 
 ## 5. Facilita RGPD
 
 La AEPD ofrece **Facilita RGPD**, una herramienta gratuita de autoevaluación pensada para empresas que realizan tratamientos de datos personales de escaso riesgo. A partir de un cuestionario, genera documentos de ayuda como cláusulas informativas para formularios, contratos de encargo y el registro de tratamientos.
 
-Para ryenyt es una herramienta adecuada como punto de partida, porque sus tratamientos son habituales en una pyme digital (cuentas de usuario, formulario de contacto, boletín y analítica con consentimiento) y no incluyen categorías especiales de datos. Facilita ayuda a no olvidar ningún documento, pero no sustituye el análisis propio: los textos generados hay que adaptarlos a la actividad real de la empresa, como se ha hecho en la política de privacidad y en el registro de tratamientos de este repositorio, y la herramienta no sirve para tratamientos de alto riesgo, que exigirían una evaluación de impacto (art. 35 RGPD).
+Para RyeNyt es una herramienta adecuada como punto de partida, porque sus tratamientos son habituales en una pyme digital (cuentas de usuario, formulario de contacto, boletín y analítica con consentimiento) y no incluyen categorías especiales de datos. Facilita ayuda a no olvidar ningún documento, pero no sustituye el análisis propio: los textos generados hay que adaptarlos a la actividad real de la empresa, como se ha hecho en la política de privacidad y en el registro de tratamientos de este repositorio, y la herramienta no sirve para tratamientos de alto riesgo, que exigirían una evaluación de impacto (art. 35 RGPD).

@@ -1,5 +1,5 @@
 """
-ASO 4.1 · Encendido y apagado del entorno de pruebas de ryenyt
+ASO 4.1 · Encendido y apagado del entorno de pruebas de RyeNyt
 
 La lógica del apagador de la fase 1 pasa a una función Lambda
 en Python que localiza las instancias del equipo POR ETIQUETAS
@@ -21,7 +21,7 @@ porque se apagaba a sí mismo.
 
 import boto3
 
-ETIQUETAS = {"Equipo": "ryenyt", "Entorno": "lab"}
+ETIQUETAS = {"Equipo": "RyeNyt", "Entorno": "lab"}
 
 
 def instancias_del_equipo(ec2, estado):

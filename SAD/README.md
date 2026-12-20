@@ -1,8 +1,8 @@
-# SAD · Cumplimiento normativo de la web de ryenyt (RA7)
+# SAD · Cumplimiento normativo de la web de RyeNyt (RA7)
 
 **Web publicada: https://alejor07.github.io/ProyectoASIR2/SAD/**
 
-Web de **ryenyt**, la aplicación de calificación de música del proyecto intermodular, publicada con GitHub Pages y preparada para cumplir el RGPD, la LOPDGDD y la LSSI-CE: textos legales, banner de cookies que bloquea las cookies no técnicas hasta que se aceptan y formulario que informa y pide consentimiento. En esta carpeta se documenta también qué datos personales trata ryenyt, quién los trata y cómo se protegen.
+Web de **RyeNyt**, la aplicación de calificación de música del proyecto intermodular, publicada con GitHub Pages y preparada para cumplir el RGPD, la LOPDGDD y la LSSI-CE: textos legales, banner de cookies que bloquea las cookies no técnicas hasta que se aceptan y formulario que informa y pide consentimiento. En esta carpeta se documenta también qué datos personales trata RyeNyt, quién los trata y cómo se protegen.
 
 > Todos los datos personales de esta web y de esta documentación son **ficticios**. El repositorio es público y la web no recoge datos de verdad: el formulario valida los campos pero no envía nada, y la analítica es simulada.
 
@@ -41,7 +41,7 @@ Alejo coordina además la integración: pie común con enlaces legales en todas 
 
 ## Plan de trabajo
 
-Antes de empezar, entre todos: confirmar los datos completos del titular de ryenyt (denominación social, NIF, domicilio, correo y teléfono de contacto y datos registrales), usando los mismos datos en todos los módulos del proyecto, y decidir si habrá boletín en el formulario y analítica simulada.
+Antes de empezar, entre todos: confirmar los datos completos del titular de RyeNyt (denominación social, NIF, domicilio, correo y teléfono de contacto y datos registrales), usando los mismos datos en todos los módulos del proyecto, y decidir si habrá boletín en el formulario y analítica simulada.
 
 | Cuándo | Qué | Quién |
 |---|---|---|

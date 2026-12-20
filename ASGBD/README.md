@@ -6,7 +6,7 @@ IES Miguel Herrero Pereda · Entrega según indique el profesorado
 
 > Todos los datos de este repositorio son **inventados**. No hay contraseñas, claves ni datos de personas reales.
 
-Se crea en **AWS RDS (MySQL 8)** la base de datos interna de **ryenyt** (Ryenyt, S.L., empresa ficticia de calificación de música), con sus departamentos, empleados, clientes y proyectos, controlando **quién puede ver qué**: cada función de la empresa (Administración, Comercial, Técnico y Dirección) tiene su rol, sus usuarios y sus vistas, y nadie accede a más datos de los que necesita (principio de mínimo privilegio). Esta base de datos se reutilizará en la **Parte 2** (migración a Amazon Aurora y monitorización).
+Se crea en **AWS RDS (MySQL 8)** la base de datos interna de **RyeNyt** (RyeNyt, S.L., empresa ficticia de calificación de música), con sus departamentos, empleados, clientes y proyectos, controlando **quién puede ver qué**: cada función de la empresa (Administración, Comercial, Técnico y Dirección) tiene su rol, sus usuarios y sus vistas, y nadie accede a más datos de los que necesita (principio de mínimo privilegio). Esta base de datos se reutilizará en la **Parte 2** (migración a Amazon Aurora y monitorización).
 
 La explicación completa está en la memoria: [`docs/memoria_base_de_datos.md`](docs/memoria_base_de_datos.md).
 

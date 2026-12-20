@@ -1,13 +1,13 @@
 #!/usr/bin/env bash
 # ============================================================
-# ASO 3.2 · Copia de seguridad del sitio web de ryenyt
+# ASO 3.2 · Copia de seguridad del sitio web de RyeNyt
 #
 # Copia los archivos web y la base de datos, con fecha en el
 # nombre, suma de comprobación y rotación de copias antiguas.
 # La contraseña de MySQL NO está en este script: se lee del
 # archivo de credenciales con permisos 600.
 #
-# Decisiones de ryenyt:
+# Decisiones de RyeNyt:
 #   - Copia diaria: como máximo se pierde un día de reseñas y
 #     calificaciones, aceptable para el entorno de pruebas.
 #   - Se conservan 7 copias (una semana).

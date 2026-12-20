@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # ============================================================
-# ASO 3.4 · Apagador del entorno de pruebas de ryenyt
+# ASO 3.4 · Apagador del entorno de pruebas de RyeNyt
 #
 # Detiene SOLO las instancias del equipo, identificadas por
 # etiquetas, y la máquina en la que se ejecuta la última.

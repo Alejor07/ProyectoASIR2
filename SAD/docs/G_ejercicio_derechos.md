@@ -1,12 +1,12 @@
 # G · Ejercicio de derechos
 
-> La solicitud y la respuesta de este documento son **ficticias**, con un usuario inventado del CSV del bloque B. Sirven como ejemplo de cómo atendería ryenyt una solicitud real.
+> La solicitud y la respuesta de este documento son **ficticias**, con un usuario inventado del CSV del bloque B. Sirven como ejemplo de cómo atendería RyeNyt una solicitud real.
 
 ## 1. Procedimiento para atender los derechos
 
-Los usuarios de ryenyt pueden ejercer los derechos que les reconocen los artículos 15 a 22 RGPD:
+Los usuarios de RyeNyt pueden ejercer los derechos que les reconocen los artículos 15 a 22 RGPD:
 
-| Derecho | Artículo | En qué consiste en ryenyt |
+| Derecho | Artículo | En qué consiste en RyeNyt |
 |---|---|---|
 | Acceso | 15 | Saber qué datos suyos tratamos y obtener una copia |
 | Rectificación | 16 | Corregir datos inexactos, por ejemplo el correo de la cuenta |
@@ -14,7 +14,7 @@ Los usuarios de ryenyt pueden ejercer los derechos que les reconocen los artícu
 | Limitación | 18 | Que conservemos los datos sin usarlos mientras se resuelve una reclamación |
 | Portabilidad | 20 | Recibir sus calificaciones y reseñas en un formato estructurado y reutilizable, por ejemplo CSV |
 | Oposición | 21 | Oponerse a tratamientos basados en interés legítimo, como los registros de seguridad |
-| No ser objeto de decisiones automatizadas | 22 | Las recomendaciones de ryenyt no producen efectos jurídicos ni similares, pero el usuario puede desactivarlas |
+| No ser objeto de decisiones automatizadas | 22 | Las recomendaciones de RyeNyt no producen efectos jurídicos ni similares, pero el usuario puede desactivarlas |
 
 ### Cómo se presenta una solicitud
 
@@ -62,7 +62,7 @@ Los usuarios de ryenyt pueden ejercer los derechos que les reconocen los artícu
 >
 > Hola, vinilo_azul:
 >
-> Respondemos a tu solicitud de acceso del 10 de diciembre de 2026, dentro del plazo de un mes del artículo 12.3 RGPD. El responsable del tratamiento es Ryenyt, S.L., Calle de la Innovación 12, 09007 Burgos, y este es el detalle de tus datos.
+> Respondemos a tu solicitud de acceso del 10 de diciembre de 2026, dentro del plazo de un mes del artículo 12.3 RGPD. El responsable del tratamiento es RyeNyt, S.L., Calle de la Innovación 12, 09007 Burgos, y este es el detalle de tus datos.
 >
 > **1. Datos de tu cuenta** (tratamiento: cuentas y calificaciones)
 >
@@ -112,7 +112,7 @@ Los usuarios de ryenyt pueden ejercer los derechos que les reconocen los artícu
 >
 > **6. Destinatarios y transferencias**
 >
-> No hemos cedido tus datos a ningún tercero. Solo los tratan por nuestra cuenta los encargados de alojamiento: GitHub, que aloja la web, y Amazon Web Services, donde se alojarán la aplicación y las copias de seguridad. Ambos pueden tratar datos en Estados Unidos, amparados en el Marco de Privacidad de Datos UE-EE. UU. y en cláusulas contractuales tipo. Los sellos y artistas clientes de ryenyt solo reciben informes agregados y anónimos, nunca tus datos.
+> No hemos cedido tus datos a ningún tercero. Solo los tratan por nuestra cuenta los encargados de alojamiento: GitHub, que aloja la web, y Amazon Web Services, donde se alojarán la aplicación y las copias de seguridad. Ambos pueden tratar datos en Estados Unidos, amparados en el Marco de Privacidad de Datos UE-EE. UU. y en cláusulas contractuales tipo. Los sellos y artistas clientes de RyeNyt solo reciben informes agregados y anónimos, nunca tus datos.
 >
 > **7. Copias de seguridad**
 >
@@ -123,7 +123,7 @@ Los usuarios de ryenyt pueden ejercer los derechos que les reconocen los artícu
 > Además del acceso, puedes pedir la rectificación de datos inexactos, la supresión de tu cuenta y tus reseñas, la limitación del tratamiento, la portabilidad de tus valoraciones y oponerte a los tratamientos basados en interés legítimo. Escríbenos a esta misma dirección. Si consideras que no hemos atendido bien tus derechos, puedes presentar una reclamación ante la Agencia Española de Protección de Datos (www.aepd.es).
 >
 > Un saludo,
-> Equipo de privacidad de ryenyt
+> Equipo de privacidad de RyeNyt
 
 ### Por qué esta respuesta cumple el artículo 15
 

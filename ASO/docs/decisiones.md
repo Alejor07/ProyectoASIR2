@@ -1,8 +1,8 @@
-# Decisiones de ASO para ryenyt
+# Decisiones de ASO para RyeNyt
 
 ## La empresa y su entorno
 
-ryenyt es una aplicación de calificación de música: los usuarios puntúan
+RyeNyt es una aplicación de calificación de música: los usuarios puntúan
 y reseñan canciones y álbumes. La infraestructura del proyecto es su
 **entorno de pruebas**, usado en horario de trabajo de lunes a viernes,
 de 07:30 a 22:00. Fuera de ese horario se apaga para no pagar máquinas
@@ -43,7 +43,7 @@ encendidas que nadie usa.
 
 ## 3.4 Apagador
 
-- Solo detiene instancias con las etiquetas `Equipo=ryenyt` y
+- Solo detiene instancias con las etiquetas `Equipo=RyeNyt` y
   `Entorno=lab`, y la máquina que lo ejecuta, la última.
 - Modo `--simular` para ver qué haría sin detener nada, y resumen con
   el ahorro estimado según el precio por hora configurado.

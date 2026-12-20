@@ -1,5 +1,5 @@
 # ============================================================
-# Configuración común de los scripts de ASO de ryenyt
+# Configuración común de los scripts de ASO de RyeNyt
 # Copiar a /etc/ryenyt/ryenyt.conf en el servidor y ajustar.
 #
 # NUNCA poner aquí contraseñas, claves de AWS ni tokens.
@@ -34,7 +34,7 @@ PUERTOS_PERMITIDOS="22 80 443"
 
 # --- Apagador (3.4) ---
 # Etiquetas que identifican SOLO nuestras instancias.
-ETIQUETA_EQUIPO="ryenyt"
+ETIQUETA_EQUIPO="RyeNyt"
 ETIQUETA_ENTORNO="lab"
 # Precio estimado por hora de una instancia, en euros, para
 # calcular el ahorro del resumen. Ajustar al tipo real.
