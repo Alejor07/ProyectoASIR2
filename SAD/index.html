@@ -1,37 +1,128 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Inicio</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NovaTech Servicios Informáticos</title>
+  <meta name="description" content="Sistemas y redes, desarrollo y soporte informático para pymes. Empresa ficticia del proyecto intermodular de ASIR.">
   <link rel="stylesheet" href="css/estilos.css">
 </head>
 <body>
-  <header>
-    <h1><!-- TODO: nombre de la empresa --></h1>
-  </header>
-  <main>
-    <!-- Bloque F: formulario de contacto -->
-    <form id="formulario-contacto" novalidate>
-      <label for="nombre">Nombre</label>
-      <input type="text" id="nombre" name="nombre" required>
-      <label for="email">Correo electrónico</label>
-      <input type="email" id="email" name="email" required>
-      <label for="mensaje">Mensaje</label>
-      <textarea id="mensaje" name="mensaje" required></textarea>
-      <label>
-        <input type="checkbox" id="privacidad" name="privacidad" required>
-        Acepto la <a href="privacidad.html">política de privacidad</a>
-      </label>
-      <button type="submit">Enviar</button>
-    </form>
-  </main>
-  <footer>
-    <a href="aviso-legal.html">Aviso legal</a> |
-    <a href="privacidad.html">Privacidad</a> |
-    <a href="cookies.html">Cookies</a>
-  </footer>
-  <script src="js/consentimiento.js"></script>
-  <script src="js/formulario.js"></script>
+
+<header>
+  <div class="wrap">
+    <a class="logo" href="index.html"><i></i>NovaTech</a>
+    <nav aria-label="Principal">
+      <a href="#servicios">Servicios</a>
+      <a href="#contacto">Contacto</a>
+      <a href="privacidad.html">Privacidad</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero band">
+    <div class="wrap">
+      <h1>La informática de tu empresa, en marcha y protegida</h1>
+      <p>Administración de sistemas y redes, desarrollo de aplicaciones y soporte técnico para pymes. Un solo equipo para tu infraestructura, tus datos y tu seguridad.</p>
+      <div class="cta">
+        <a class="btn" href="#contacto">Pedir presupuesto</a>
+        <a class="btn alt" href="#servicios">Ver servicios</a>
+      </div>
+      <p class="sample">Empresa, datos y servicios ficticios: web del proyecto intermodular de ASIR.</p>
+    </div>
+  </section>
+
+  <section class="svc band" id="servicios">
+    <div class="wrap">
+      <h2>Qué hacemos</h2>
+      <div class="grid">
+        <article>
+          <h3>Sistemas y redes</h3>
+          <p>Servidores, redes y copias de seguridad administrados y monitorizados, con aviso si un servicio cae.</p>
+        </article>
+        <article>
+          <h3>Desarrollo</h3>
+          <p>Aplicaciones web y bases de datos a medida para la gestión de clientes, proyectos y personal.</p>
+        </article>
+        <article>
+          <h3>Soporte y seguridad</h3>
+          <p>Soporte a usuarios, control de accesos por roles y medidas de seguridad sobre la información de la empresa.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact band" id="contacto">
+    <div class="wrap">
+      <div>
+        <h2>Pide presupuesto sin compromiso</h2>
+        <p>Cuéntanos qué necesita tu empresa y te respondemos con una propuesta. También puedes escribir a contacto@novatech-ejemplo.es o llamar al 947 555 010.</p>
+        <p class="sample">Correo y teléfono ficticios.</p>
+      </div>
+
+      <!-- Bloque F: formulario con información por capas.
+           Primera capa: art. 11 LOPDGDD. Casilla de privacidad sin
+           marcar que impide el envío y boletín aparte y opcional
+           (art. 21 LSSI-CE). Solo se piden los campos necesarios. -->
+      <form id="formulario-contacto" novalidate>
+        <div>
+          <label for="nombre">Nombre</label>
+          <input id="nombre" name="nombre" autocomplete="name" required>
+        </div>
+        <div>
+          <label for="email">Correo electrónico</label>
+          <input id="email" name="email" type="email" autocomplete="email" required>
+        </div>
+        <div>
+          <label for="mensaje">¿Qué necesitas?</label>
+          <textarea id="mensaje" name="mensaje" required></textarea>
+        </div>
+
+        <div class="layer" aria-label="Información básica sobre protección de datos">
+          <table>
+            <tr><th scope="row">Responsable</th><td>NovaTech Servicios Informáticos, S.L.</td></tr>
+            <tr><th scope="row">Finalidad</th><td>Responder a tu consulta y preparar el presupuesto</td></tr>
+            <tr><th scope="row">Legitimación</th><td>Tu consentimiento y la aplicación de medidas precontractuales</td></tr>
+            <tr><th scope="row">Destinatarios</th><td>No se ceden datos a terceros. Alojamiento de la web encargado a GitHub</td></tr>
+            <tr><th scope="row">Derechos</th><td>Acceso, rectificación, supresión, oposición, limitación y portabilidad</td></tr>
+            <tr><th scope="row">Más información</th><td><a href="privacidad.html">Política de privacidad</a></td></tr>
+          </table>
+        </div>
+
+        <label class="check" for="privacidad">
+          <input id="privacidad" type="checkbox" required>
+          He leído la información básica y acepto la política de privacidad.
+        </label>
+        <label class="check" for="boletin">
+          <input id="boletin" type="checkbox">
+          Quiero recibir el boletín mensual de seguridad (opcional).
+        </label>
+
+        <div id="formulario-salida" class="msg" role="status" hidden></div>
+        <div><button type="submit">Enviar solicitud</button></div>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer class="band">
+  <div class="wrap">
+    <div>
+      <p style="color:#eef3f8;font-weight:600">NovaTech Servicios Informáticos, S.L.</p>
+      <p>Calle de la Innovación 12, 09007 Burgos · NIF B00000000</p>
+      <p>Empresa ficticia · proyecto intermodular de ASIR</p>
+    </div>
+    <nav aria-label="Información legal">
+      <a href="aviso-legal.html">Aviso legal</a>
+      <a href="privacidad.html">Política de privacidad</a>
+      <a href="cookies.html">Política de cookies</a>
+      <button type="button" class="link configurar-cookies">Configurar cookies</button>
+    </nav>
+  </div>
+</footer>
+
+<script src="js/consentimiento.js"></script>
+<script src="js/formulario.js"></script>
 </body>
 </html>
