@@ -12,7 +12,12 @@
 --     subirla al repositorio.
 --   * El host 10.0.1.50 es un ejemplo: antes de ejecutar hay que
 --     sustituirlo por la IP privada real de la máquina de
---     administración. Nunca se usa '%' como host.
+--     administración (también en 04_cambios_y_bajas.sql).
+--     Nunca se usa '%' como host.
+--   * Si este script se reejecuta, los usuarios ya existen y
+--     MySQL NO vuelve a mostrar sus contraseñas. Si se pierde
+--     alguna, se regenera con:
+--       ALTER USER 'usuario'@'10.0.1.50' IDENTIFIED BY RANDOM PASSWORD;
 -- ============================================================
 
 USE novatech;
@@ -28,8 +33,12 @@ CREATE ROLE IF NOT EXISTS
 
 -- ------------------------------------------------------------
 -- 2. Permisos de escritura de cada rol (mínimo privilegio)
---    Ningún rol recibe SELECT sobre las tablas, ni DELETE,
---    ni ALL PRIVILEGES, ni WITH GRANT OPTION.
+--    Ningún rol recibe DELETE, ni ALL PRIVILEGES, ni
+--    WITH GRANT OPTION. La lectura de datos se hace sobre las
+--    vistas (script 03); la única excepción es SELECT sobre la
+--    columna identificador de las tablas que cada rol actualiza,
+--    porque MySQL lo exige para localizar la fila en el WHERE
+--    de un UPDATE. Ese permiso no permite ver ningún dato.
 -- ------------------------------------------------------------
 
 -- Administración: da de alta y modifica departamentos, empleados
@@ -37,6 +46,9 @@ CREATE ROLE IF NOT EXISTS
 GRANT INSERT, UPDATE ON novatech.departamento TO 'rol_administracion';
 GRANT INSERT, UPDATE ON novatech.empleado     TO 'rol_administracion';
 GRANT INSERT, UPDATE ON novatech.cliente      TO 'rol_administracion';
+GRANT SELECT (id_departamento) ON novatech.departamento TO 'rol_administracion';
+GRANT SELECT (id_empleado)     ON novatech.empleado     TO 'rol_administracion';
+GRANT SELECT (id_cliente)      ON novatech.cliente      TO 'rol_administracion';
 
 -- Comercial: da de alta clientes y proyectos y actualiza sus datos.
 -- En cliente no puede modificar el NIF/CIF ni el IBAN ya registrados.
@@ -45,11 +57,14 @@ GRANT UPDATE (nombre_razon_social, email, telefono, direccion,
               forma_pago, id_empleado_atencion)
     ON novatech.cliente TO 'rol_comercial';
 GRANT INSERT, UPDATE ON novatech.proyecto TO 'rol_comercial';
+GRANT SELECT (id_cliente)  ON novatech.cliente  TO 'rol_comercial';
+GRANT SELECT (id_proyecto) ON novatech.proyecto TO 'rol_comercial';
 
 -- Técnico: solo actualiza el avance de los proyectos en los que
 -- trabaja; no puede crear proyectos ni tocar importes.
 GRANT UPDATE (estado, fecha_fin_prevista, descripcion)
     ON novatech.proyecto TO 'rol_tecnico';
+GRANT SELECT (id_proyecto) ON novatech.proyecto TO 'rol_tecnico';
 
 -- Dirección: sin permisos de escritura. Solo consulta los resúmenes
 -- que se le conceden en 03_vistas.sql.
@@ -111,10 +126,12 @@ SHOW GRANTS FOR 'alvaro.campos'@'10.0.1.50';
 
 -- Ninguna cuenta de persona debe tener host '%'
 -- (los roles aparecen con host '%' y la cuenta bloqueada: no
---  pueden iniciar sesión, por eso se filtran con account_locked).
+--  pueden iniciar sesión. En RDS también aparecerán las cuentas
+--  del sistema, como rdsadmin, y el usuario maestro.)
 SELECT user, host, account_locked
 FROM mysql.user
-WHERE user NOT IN ('mysql.sys', 'mysql.session', 'mysql.infoschema')
+WHERE user NOT IN ('mysql.sys', 'mysql.session', 'mysql.infoschema',
+                   'rdsadmin', 'rdsrepladmin')
 ORDER BY user, host;
 
 -- Conectado como cada usuario, comprobar el rol activo con:

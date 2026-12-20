@@ -1,0 +1,12 @@
+# Nunca subir credenciales ni configuración local
+.env
+*.env
+*.local.sql
+*contrasena*
+*contraseña*
+*password*
+
+# Archivos del sistema y registros
+.DS_Store
+Thumbs.db
+*.log

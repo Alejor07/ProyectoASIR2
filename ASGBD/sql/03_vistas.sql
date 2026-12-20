@@ -10,7 +10,8 @@
 --   c) Resume con GROUP BY:      v_resumen_departamentos,
 --      v_resumen_proyectos_estado, v_importe_por_cliente
 --   d) Filtra filas según quién se conecta (nivel avanzado):
---      v_mis_clientes, v_mis_proyectos
+--      v_mis_clientes, v_proyectos_mis_clientes,
+--      v_importe_mis_clientes, v_mis_proyectos
 -- Y una vista sensible solo para Administración: v_nominas.
 --
 -- SQL SECURITY DEFINER: la vista se ejecuta con los permisos de
@@ -40,8 +41,9 @@ JOIN departamento d ON d.id_departamento = e.id_departamento;
 
 -- ------------------------------------------------------------
 -- a2) Clientes sin IBAN
---     La usa Comercial (y Administración) para gestionar la
---     cartera sin ver los datos bancarios de los clientes.
+--     Solo la usa Administración, que gestiona la cartera
+--     completa sin necesidad de ver los IBAN. Comercial ve
+--     únicamente sus clientes, con v_mis_clientes.
 -- ------------------------------------------------------------
 CREATE OR REPLACE
     SQL SECURITY DEFINER
@@ -60,8 +62,9 @@ JOIN empleado e ON e.id_empleado = c.id_empleado_atencion;
 
 -- ------------------------------------------------------------
 -- b) Proyectos con su cliente, responsable y departamento
---    La usan Comercial, Técnico, Administración y Dirección
---    para seguir el trabajo sin consultar tres tablas.
+--    Solo la usan Administración y Dirección, que necesitan
+--    la visión completa. Comercial y Técnico ven únicamente
+--    lo suyo, con las vistas filtradas por CURRENT_USER().
 -- ------------------------------------------------------------
 CREATE OR REPLACE
     SQL SECURITY DEFINER
@@ -95,7 +98,8 @@ SELECT e.id_empleado,
        e.puesto,
        d.nombre AS departamento,
        e.fecha_alta,
-       e.salario,
+       TIMESTAMPDIFF(YEAR, e.fecha_alta, CURDATE()) AS antiguedad_anios,
+       e.salario_mensual,
        e.iban_nomina
 FROM empleado e
 JOIN departamento d ON d.id_departamento = e.id_departamento;
@@ -109,8 +113,8 @@ CREATE OR REPLACE
     VIEW v_resumen_departamentos AS
 SELECT d.nombre AS departamento,
        COUNT(e.id_empleado) AS num_empleados,
-       ROUND(AVG(e.salario), 2) AS salario_medio,
-       SUM(e.salario) AS coste_salarial_mensual
+       ROUND(AVG(e.salario_mensual), 2) AS salario_mensual_medio,
+       SUM(e.salario_mensual) AS coste_salarial_mensual
 FROM departamento d
 LEFT JOIN empleado e ON e.id_departamento = d.id_departamento
 GROUP BY d.id_departamento, d.nombre;
@@ -130,7 +134,9 @@ GROUP BY estado;
 
 -- ------------------------------------------------------------
 -- c3) Importe total de proyectos por cliente
---     La usa Dirección (y Comercial) sin ver datos bancarios.
+--     Solo la usa Dirección, sin ver datos bancarios.
+--     Comercial tiene la versión filtrada a sus clientes:
+--     v_importe_mis_clientes.
 -- ------------------------------------------------------------
 CREATE OR REPLACE
     SQL SECURITY DEFINER
@@ -153,6 +159,7 @@ CREATE OR REPLACE
     VIEW v_mis_clientes AS
 SELECT c.id_cliente,
        c.nombre_razon_social,
+       c.nif_cif,
        c.email,
        c.telefono,
        c.direccion,
@@ -164,7 +171,46 @@ WHERE SUBSTRING_INDEX(CURRENT_USER(), '@', 1)
     = SUBSTRING_INDEX(e.email_corporativo, '@', 1);
 
 -- ------------------------------------------------------------
--- d2) Nivel avanzado: cada técnico ve SOLO sus proyectos.
+-- d2) Nivel avanzado: proyectos de los clientes de cada
+--     comercial, solo los suyos.
+-- ------------------------------------------------------------
+CREATE OR REPLACE
+    SQL SECURITY DEFINER
+    VIEW v_proyectos_mis_clientes AS
+SELECT p.id_proyecto,
+       p.nombre AS proyecto,
+       c.nombre_razon_social AS cliente,
+       CONCAT(r.nombre, ' ', r.apellidos) AS responsable,
+       p.fecha_inicio,
+       p.fecha_fin_prevista,
+       p.importe,
+       p.estado
+FROM proyecto p
+JOIN cliente c  ON c.id_cliente = p.id_cliente
+JOIN empleado a ON a.id_empleado = c.id_empleado_atencion
+JOIN empleado r ON r.id_empleado = p.id_empleado_responsable
+WHERE SUBSTRING_INDEX(CURRENT_USER(), '@', 1)
+    = SUBSTRING_INDEX(a.email_corporativo, '@', 1);
+
+-- ------------------------------------------------------------
+-- d3) Nivel avanzado: importe por cliente, solo de los
+--     clientes de cada comercial.
+-- ------------------------------------------------------------
+CREATE OR REPLACE
+    SQL SECURITY DEFINER
+    VIEW v_importe_mis_clientes AS
+SELECT c.nombre_razon_social AS cliente,
+       COUNT(p.id_proyecto) AS num_proyectos,
+       COALESCE(SUM(p.importe), 0) AS importe_total
+FROM cliente c
+JOIN empleado a ON a.id_empleado = c.id_empleado_atencion
+LEFT JOIN proyecto p ON p.id_cliente = c.id_cliente
+WHERE SUBSTRING_INDEX(CURRENT_USER(), '@', 1)
+    = SUBSTRING_INDEX(a.email_corporativo, '@', 1)
+GROUP BY c.id_cliente, c.nombre_razon_social;
+
+-- ------------------------------------------------------------
+-- d4) Nivel avanzado: cada técnico ve SOLO sus proyectos.
 -- ------------------------------------------------------------
 CREATE OR REPLACE
     SQL SECURITY DEFINER
@@ -184,7 +230,9 @@ WHERE SUBSTRING_INDEX(CURRENT_USER(), '@', 1)
 
 -- ------------------------------------------------------------
 -- Permisos de lectura: SELECT solo sobre las vistas de cada
--- función. Nadie recibe SELECT sobre las tablas originales.
+-- función. Nadie recibe SELECT de datos sobre las tablas
+-- originales (solo sobre la columna identificador de las que
+-- actualiza, concedido en el script 02).
 -- ------------------------------------------------------------
 
 -- Administración
@@ -194,15 +242,13 @@ GRANT SELECT ON novatech.v_clientes_sin_iban        TO 'rol_administracion';
 GRANT SELECT ON novatech.v_proyectos_detalle        TO 'rol_administracion';
 GRANT SELECT ON novatech.v_resumen_departamentos    TO 'rol_administracion';
 
--- Comercial
-GRANT SELECT ON novatech.v_clientes_sin_iban        TO 'rol_comercial';
+-- Comercial (solo sus clientes y los proyectos de esos clientes)
 GRANT SELECT ON novatech.v_mis_clientes             TO 'rol_comercial';
-GRANT SELECT ON novatech.v_proyectos_detalle        TO 'rol_comercial';
+GRANT SELECT ON novatech.v_proyectos_mis_clientes   TO 'rol_comercial';
+GRANT SELECT ON novatech.v_importe_mis_clientes     TO 'rol_comercial';
 GRANT SELECT ON novatech.v_empleados_contacto       TO 'rol_comercial';
-GRANT SELECT ON novatech.v_importe_por_cliente      TO 'rol_comercial';
 
--- Técnico
-GRANT SELECT ON novatech.v_proyectos_detalle        TO 'rol_tecnico';
+-- Técnico (solo sus proyectos)
 GRANT SELECT ON novatech.v_mis_proyectos            TO 'rol_tecnico';
 GRANT SELECT ON novatech.v_empleados_contacto       TO 'rol_tecnico';
 
@@ -225,7 +271,11 @@ SHOW GRANTS FOR 'rol_direccion';
 -- Pruebas a hacer conectado como cada usuario (capturar):
 --   SELECT CURRENT_USER(), CURRENT_ROLE();
 --   SELECT * FROM novatech.v_mis_clientes;      -- como comercial
+--   SELECT * FROM novatech.v_proyectos_mis_clientes; -- como comercial
 --   SELECT * FROM novatech.v_mis_proyectos;     -- como técnico
 --   SELECT * FROM novatech.empleado;            -- debe dar ERROR
 --   SELECT * FROM novatech.cliente;             -- debe dar ERROR
+--   SELECT * FROM novatech.proyecto;            -- debe dar ERROR
 --   SELECT * FROM novatech.v_nominas;           -- solo administración
+--   SELECT * FROM novatech.v_proyectos_detalle; -- solo administración
+--                                               -- y dirección

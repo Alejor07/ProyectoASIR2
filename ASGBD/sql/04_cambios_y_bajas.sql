@@ -27,11 +27,17 @@ SET DEFAULT ROLE 'rol_tecnico' TO 'pablo.navarro'@'10.0.1.50';
 -- Permisos después del cambio
 SHOW GRANTS FOR 'pablo.navarro'@'10.0.1.50';
 
+-- Como técnico se le asigna su primer proyecto, para que su
+-- vista v_mis_proyectos no salga vacía en la comprobación.
+UPDATE novatech.proyecto
+SET id_empleado_responsable = 8   -- Pablo Navarro
+WHERE id_proyecto = 20;           -- Copias de seguridad en la nube
+
 -- Comprobación conectado como pablo.navarro:
 --   SELECT CURRENT_ROLE();                  -- rol_tecnico
---   SELECT * FROM novatech.v_mis_proyectos; -- ahora sí puede
+--   SELECT * FROM novatech.v_mis_proyectos; -- ahora sí, con su proyecto
 --   SELECT * FROM novatech.v_mis_clientes;  -- ERROR: ya no es comercial
---   SELECT * FROM novatech.v_clientes_sin_iban; -- ERROR de permisos
+--   SELECT * FROM novatech.v_proyectos_mis_clientes; -- ERROR de permisos
 
 -- ------------------------------------------------------------
 -- Caso 2: baja de un empleado
@@ -63,7 +69,8 @@ DROP USER 'hugo.moreno'@'10.0.1.50';
 -- Comprobación: la cuenta ya no existe.
 SELECT user, host, account_locked
 FROM mysql.user
-WHERE user NOT IN ('mysql.sys', 'mysql.session', 'mysql.infoschema')
+WHERE user NOT IN ('mysql.sys', 'mysql.session', 'mysql.infoschema',
+                   'rdsadmin', 'rdsrepladmin')
 ORDER BY user, host;
 
 -- ------------------------------------------------------------
