@@ -8,7 +8,7 @@
 -- SHOW GRANTS, para capturarlos como evidencia.
 -- ============================================================
 
-USE novatech;
+USE ryenyt;
 
 -- ------------------------------------------------------------
 -- Caso 1: cambio de puesto
@@ -29,15 +29,15 @@ SHOW GRANTS FOR 'pablo.navarro'@'10.0.1.50';
 
 -- Como técnico se le asigna su primer proyecto, para que su
 -- vista v_mis_proyectos no salga vacía en la comprobación.
-UPDATE novatech.proyecto
+UPDATE ryenyt.proyecto
 SET id_empleado_responsable = 8   -- Pablo Navarro
-WHERE id_proyecto = 20;           -- Copias de seguridad en la nube
+WHERE id_proyecto = 20;           -- Copias de seguridad del catálogo
 
 -- Comprobación conectado como pablo.navarro:
 --   SELECT CURRENT_ROLE();                  -- rol_tecnico
---   SELECT * FROM novatech.v_mis_proyectos; -- ahora sí, con su proyecto
---   SELECT * FROM novatech.v_mis_clientes;  -- ERROR: ya no es comercial
---   SELECT * FROM novatech.v_proyectos_mis_clientes; -- ERROR de permisos
+--   SELECT * FROM ryenyt.v_mis_proyectos; -- ahora sí, con su proyecto
+--   SELECT * FROM ryenyt.v_mis_clientes;  -- ERROR: ya no es comercial
+--   SELECT * FROM ryenyt.v_proyectos_mis_clientes; -- ERROR de permisos
 
 -- ------------------------------------------------------------
 -- Caso 2: baja de un empleado

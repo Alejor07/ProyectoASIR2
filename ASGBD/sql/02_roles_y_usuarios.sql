@@ -20,7 +20,7 @@
 --       ALTER USER 'usuario'@'10.0.1.50' IDENTIFIED BY RANDOM PASSWORD;
 -- ============================================================
 
-USE novatech;
+USE ryenyt;
 
 -- ------------------------------------------------------------
 -- 1. Un rol por función de la empresa
@@ -43,28 +43,28 @@ CREATE ROLE IF NOT EXISTS
 
 -- Administración: da de alta y modifica departamentos, empleados
 -- (incluidos salario e IBAN de nómina) y clientes.
-GRANT INSERT, UPDATE ON novatech.departamento TO 'rol_administracion';
-GRANT INSERT, UPDATE ON novatech.empleado     TO 'rol_administracion';
-GRANT INSERT, UPDATE ON novatech.cliente      TO 'rol_administracion';
-GRANT SELECT (id_departamento) ON novatech.departamento TO 'rol_administracion';
-GRANT SELECT (id_empleado)     ON novatech.empleado     TO 'rol_administracion';
-GRANT SELECT (id_cliente)      ON novatech.cliente      TO 'rol_administracion';
+GRANT INSERT, UPDATE ON ryenyt.departamento TO 'rol_administracion';
+GRANT INSERT, UPDATE ON ryenyt.empleado     TO 'rol_administracion';
+GRANT INSERT, UPDATE ON ryenyt.cliente      TO 'rol_administracion';
+GRANT SELECT (id_departamento) ON ryenyt.departamento TO 'rol_administracion';
+GRANT SELECT (id_empleado)     ON ryenyt.empleado     TO 'rol_administracion';
+GRANT SELECT (id_cliente)      ON ryenyt.cliente      TO 'rol_administracion';
 
 -- Comercial: da de alta clientes y proyectos y actualiza sus datos.
 -- En cliente no puede modificar el NIF/CIF ni el IBAN ya registrados.
-GRANT INSERT ON novatech.cliente TO 'rol_comercial';
+GRANT INSERT ON ryenyt.cliente TO 'rol_comercial';
 GRANT UPDATE (nombre_razon_social, email, telefono, direccion,
               forma_pago, id_empleado_atencion)
-    ON novatech.cliente TO 'rol_comercial';
-GRANT INSERT, UPDATE ON novatech.proyecto TO 'rol_comercial';
-GRANT SELECT (id_cliente)  ON novatech.cliente  TO 'rol_comercial';
-GRANT SELECT (id_proyecto) ON novatech.proyecto TO 'rol_comercial';
+    ON ryenyt.cliente TO 'rol_comercial';
+GRANT INSERT, UPDATE ON ryenyt.proyecto TO 'rol_comercial';
+GRANT SELECT (id_cliente)  ON ryenyt.cliente  TO 'rol_comercial';
+GRANT SELECT (id_proyecto) ON ryenyt.proyecto TO 'rol_comercial';
 
 -- Técnico: solo actualiza el avance de los proyectos en los que
 -- trabaja; no puede crear proyectos ni tocar importes.
 GRANT UPDATE (estado, fecha_fin_prevista, descripcion)
-    ON novatech.proyecto TO 'rol_tecnico';
-GRANT SELECT (id_proyecto) ON novatech.proyecto TO 'rol_tecnico';
+    ON ryenyt.proyecto TO 'rol_tecnico';
+GRANT SELECT (id_proyecto) ON ryenyt.proyecto TO 'rol_tecnico';
 
 -- Dirección: sin permisos de escritura. Solo consulta los resúmenes
 -- que se le conceden en 03_vistas.sql.

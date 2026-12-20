@@ -2,26 +2,26 @@
 
 > Todos los datos de esta base de datos son **inventados**. No hay contraseñas, claves ni datos de personas reales en el repositorio, en los scripts ni en las capturas.
 >
-> **Pendiente de confirmar con el equipo:** el nombre de la empresa (NovaTech) debe unificarse con el resto de módulos del proyecto intermodular, y falta anotar qué miembro se encarga de cada función.
+> **Pendiente de confirmar con el equipo:** falta anotar qué miembro se encarga de cada función. El nombre de la empresa, **ryenyt**, ya está unificado con el resto de módulos del proyecto intermodular.
 
 ## 1. Descripción de la empresa y sus funciones
 
-La empresa ficticia es **NovaTech Servicios Informáticos S.L.**, una empresa de servicios informáticos para pymes: administración de sistemas y redes, desarrollo de aplicaciones y páginas web, y soporte técnico. Su base de datos interna, `novatech`, guarda los departamentos, los empleados, los clientes y los proyectos que se realizan para cada cliente.
+La empresa ficticia es **Ryenyt, S.L.**, la empresa de **ryenyt**, una aplicación de calificación de música: los usuarios puntúan y reseñan canciones y álbumes, consultan rankings de la comunidad y descubren música nueva. Sus clientes son sellos, artistas, festivales, salas, medios y otros negocios musicales que contratan fichas verificadas, informes de calificaciones y campañas de descubrimiento. Su base de datos interna, `ryenyt`, guarda los departamentos, los empleados, los clientes y los proyectos que se realizan para cada cliente.
 
 Las funciones de la empresa, cada una con necesidades de datos distintas, son:
 
 | Función | Qué hace | Qué datos necesita | Qué NO debe ver |
 |---|---|---|---|
 | **Administración** | Nóminas, contabilidad y gestión administrativa | Empleados completos (incluidos salario e IBAN de nómina), clientes y proyectos | — (es la única función con acceso a salarios e IBAN) |
-| **Comercial** | Capta clientes y vende proyectos | Solo sus clientes (sin IBAN), los proyectos de esos clientes y su importe, contacto de empleados | Salarios, DNI e IBAN de empleados; IBAN y datos de clientes que no atiende |
-| **Técnico** | Ejecuta los proyectos (sistemas, redes y desarrollo) | Solo sus proyectos, contacto de empleados | Datos de clientes más allá del nombre, salarios, DNI, IBAN e importes |
+| **Comercial** | Capta clientes musicales y vende proyectos | Solo sus clientes (sin IBAN), los proyectos de esos clientes y su importe, contacto de empleados | Salarios, DNI e IBAN de empleados; IBAN y datos de clientes que no atiende |
+| **Técnico** | Ejecuta los proyectos (plataforma, datos y desarrollo de la aplicación) | Solo sus proyectos, contacto de empleados | Datos de clientes más allá del nombre, salarios, DNI, IBAN e importes |
 | **Dirección** | Supervisa la empresa | Resúmenes por departamento, por estado de proyecto e importe por cliente; detalle de proyectos | Datos personales y bancarios individuales |
 
 El diseño sigue el **principio de mínimo privilegio**: cada función accede solo a los datos que necesita, la lectura se concede sobre **vistas** y no sobre las tablas, y ningún usuario tiene `ALL PRIVILEGES` ni `WITH GRANT OPTION`. El usuario maestro solo se usa para administrar.
 
 ## 2. Diseño de las tablas
 
-Script: [`sql/01_tablas_y_datos.sql`](../sql/01_tablas_y_datos.sql) — crea la base de datos y las tablas e inserta los datos; puede ejecutarse de nuevo desde cero (borra y recrea `novatech`). Motor **InnoDB** y juego de caracteres **utf8mb4** en todas las tablas.
+Script: [`sql/01_tablas_y_datos.sql`](../sql/01_tablas_y_datos.sql) — crea la base de datos y las tablas e inserta los datos; puede ejecutarse de nuevo desde cero (borra y recrea `ryenyt`). Motor **InnoDB** y juego de caracteres **utf8mb4** en todas las tablas.
 
 | Tabla | Columnas principales | Registros |
 |---|---|---|
@@ -108,7 +108,7 @@ Script: [`sql/03_vistas.sql`](../sql/03_vistas.sql). Se cubren los tres tipos pe
 | `v_importe_mis_clientes` | Filtra filas por `CURRENT_USER()` y resume (avanzado) | Comercial | Importe total solo de los clientes de cada comercial |
 | `v_mis_proyectos` | Filtra filas por `CURRENT_USER()` (avanzado) | Técnico | Cada técnico ve solo los proyectos de los que es responsable |
 
-En `v_mis_clientes` y `v_mis_proyectos` se compara el nombre de usuario de la conexión, `SUBSTRING_INDEX(CURRENT_USER(), '@', 1)`, con la parte local del email corporativo del empleado. Como los usuarios se llaman igual que la parte local del email (`elena.torres` ↔ `elena.torres@novatech-ejemplo.es`), cada persona ve únicamente sus filas sin necesidad de una vista por persona.
+En `v_mis_clientes` y `v_mis_proyectos` se compara el nombre de usuario de la conexión, `SUBSTRING_INDEX(CURRENT_USER(), '@', 1)`, con la parte local del email corporativo del empleado. Como los usuarios se llaman igual que la parte local del email (`elena.torres` ↔ `elena.torres@ryenyt-ejemplo.es`), cada persona ve únicamente sus filas sin necesidad de una vista por persona.
 
 ### Pregunta de la Tarea 3: ¿por qué las vistas son una capa de seguridad? ¿Qué significa `SQL SECURITY DEFINER`?
 
@@ -145,7 +145,7 @@ Evidencias a guardar en [`docs/capturas/`](capturas/) (sin contraseñas):
 
 Con el usuario maestro, en este orden:
 
-1. `sql/01_tablas_y_datos.sql` — crea la base de datos `novatech`, las tablas y los datos inventados.
+1. `sql/01_tablas_y_datos.sql` — crea la base de datos `ryenyt`, las tablas y los datos inventados.
 2. `sql/02_roles_y_usuarios.sql` — crea los roles y usuarios (sustituir antes la IP de ejemplo por la IP privada real) y concede los permisos de escritura. Guardar las contraseñas generadas en un gestor, sin capturarlas.
 3. `sql/03_vistas.sql` — crea las vistas y concede `SELECT` a cada rol.
 4. `sql/04_cambios_y_bajas.sql` — demostración de cambio de puesto y baja (se ejecuta una vez; para repetirla hay que volver a ejecutar antes el script 02).

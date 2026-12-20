@@ -4,18 +4,18 @@
 // Solo se carga si el usuario acepta en el banner o en la ventana
 // de configuración. Si rechaza o retira el consentimiento, la
 // cookie de analítica se borra. La elección se guarda 12 meses
-// en la cookie técnica "novatech_consent".
+// en la cookie técnica "ryenyt_consent".
 //
 // Comprobación con F12 (Application > Cookies), en ventana privada:
-//   1. Antes de aceptar: no existe "_novatech_analytics".
+//   1. Antes de aceptar: no existe "_ryenyt_analytics".
 //   2. Tras rechazar: sigue sin existir.
-//   3. Tras aceptar: aparece "_novatech_analytics".
+//   3. Tras aceptar: aparece "_ryenyt_analytics".
 
 (function () {
   "use strict";
 
-  var COOKIE_CONSENTIMIENTO = "novatech_consent";
-  var COOKIE_ANALITICA = "_novatech_analytics";
+  var COOKIE_CONSENTIMIENTO = "ryenyt_consent";
+  var COOKIE_ANALITICA = "_ryenyt_analytics";
   var DIAS = 365;
 
   // Las cookies se limitan a la carpeta de esta web

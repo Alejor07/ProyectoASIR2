@@ -20,7 +20,7 @@
 -- ningún permiso sobre las tablas originales.
 -- ============================================================
 
-USE novatech;
+USE ryenyt;
 
 -- ------------------------------------------------------------
 -- a1) Empleados sin datos sensibles (sin DNI, salario ni IBAN)
@@ -236,33 +236,33 @@ WHERE SUBSTRING_INDEX(CURRENT_USER(), '@', 1)
 -- ------------------------------------------------------------
 
 -- Administración
-GRANT SELECT ON novatech.v_nominas                  TO 'rol_administracion';
-GRANT SELECT ON novatech.v_empleados_contacto       TO 'rol_administracion';
-GRANT SELECT ON novatech.v_clientes_sin_iban        TO 'rol_administracion';
-GRANT SELECT ON novatech.v_proyectos_detalle        TO 'rol_administracion';
-GRANT SELECT ON novatech.v_resumen_departamentos    TO 'rol_administracion';
+GRANT SELECT ON ryenyt.v_nominas                  TO 'rol_administracion';
+GRANT SELECT ON ryenyt.v_empleados_contacto       TO 'rol_administracion';
+GRANT SELECT ON ryenyt.v_clientes_sin_iban        TO 'rol_administracion';
+GRANT SELECT ON ryenyt.v_proyectos_detalle        TO 'rol_administracion';
+GRANT SELECT ON ryenyt.v_resumen_departamentos    TO 'rol_administracion';
 
 -- Comercial (solo sus clientes y los proyectos de esos clientes)
-GRANT SELECT ON novatech.v_mis_clientes             TO 'rol_comercial';
-GRANT SELECT ON novatech.v_proyectos_mis_clientes   TO 'rol_comercial';
-GRANT SELECT ON novatech.v_importe_mis_clientes     TO 'rol_comercial';
-GRANT SELECT ON novatech.v_empleados_contacto       TO 'rol_comercial';
+GRANT SELECT ON ryenyt.v_mis_clientes             TO 'rol_comercial';
+GRANT SELECT ON ryenyt.v_proyectos_mis_clientes   TO 'rol_comercial';
+GRANT SELECT ON ryenyt.v_importe_mis_clientes     TO 'rol_comercial';
+GRANT SELECT ON ryenyt.v_empleados_contacto       TO 'rol_comercial';
 
 -- Técnico (solo sus proyectos)
-GRANT SELECT ON novatech.v_mis_proyectos            TO 'rol_tecnico';
-GRANT SELECT ON novatech.v_empleados_contacto       TO 'rol_tecnico';
+GRANT SELECT ON ryenyt.v_mis_proyectos            TO 'rol_tecnico';
+GRANT SELECT ON ryenyt.v_empleados_contacto       TO 'rol_tecnico';
 
 -- Dirección (solo resúmenes y detalle de proyectos, sin datos
 -- personales ni bancarios)
-GRANT SELECT ON novatech.v_resumen_departamentos    TO 'rol_direccion';
-GRANT SELECT ON novatech.v_resumen_proyectos_estado TO 'rol_direccion';
-GRANT SELECT ON novatech.v_importe_por_cliente      TO 'rol_direccion';
-GRANT SELECT ON novatech.v_proyectos_detalle        TO 'rol_direccion';
+GRANT SELECT ON ryenyt.v_resumen_departamentos    TO 'rol_direccion';
+GRANT SELECT ON ryenyt.v_resumen_proyectos_estado TO 'rol_direccion';
+GRANT SELECT ON ryenyt.v_importe_por_cliente      TO 'rol_direccion';
+GRANT SELECT ON ryenyt.v_proyectos_detalle        TO 'rol_direccion';
 
 -- ------------------------------------------------------------
 -- Comprobación (con el usuario maestro)
 -- ------------------------------------------------------------
-SHOW FULL TABLES IN novatech WHERE TABLE_TYPE LIKE 'VIEW';
+SHOW FULL TABLES IN ryenyt WHERE TABLE_TYPE LIKE 'VIEW';
 SHOW GRANTS FOR 'rol_administracion';
 SHOW GRANTS FOR 'rol_comercial';
 SHOW GRANTS FOR 'rol_tecnico';
@@ -270,12 +270,12 @@ SHOW GRANTS FOR 'rol_direccion';
 
 -- Pruebas a hacer conectado como cada usuario (capturar):
 --   SELECT CURRENT_USER(), CURRENT_ROLE();
---   SELECT * FROM novatech.v_mis_clientes;      -- como comercial
---   SELECT * FROM novatech.v_proyectos_mis_clientes; -- como comercial
---   SELECT * FROM novatech.v_mis_proyectos;     -- como técnico
---   SELECT * FROM novatech.empleado;            -- debe dar ERROR
---   SELECT * FROM novatech.cliente;             -- debe dar ERROR
---   SELECT * FROM novatech.proyecto;            -- debe dar ERROR
---   SELECT * FROM novatech.v_nominas;           -- solo administración
---   SELECT * FROM novatech.v_proyectos_detalle; -- solo administración
+--   SELECT * FROM ryenyt.v_mis_clientes;      -- como comercial
+--   SELECT * FROM ryenyt.v_proyectos_mis_clientes; -- como comercial
+--   SELECT * FROM ryenyt.v_mis_proyectos;     -- como técnico
+--   SELECT * FROM ryenyt.empleado;            -- debe dar ERROR
+--   SELECT * FROM ryenyt.cliente;             -- debe dar ERROR
+--   SELECT * FROM ryenyt.proyecto;            -- debe dar ERROR
+--   SELECT * FROM ryenyt.v_nominas;           -- solo administración
+--   SELECT * FROM ryenyt.v_proyectos_detalle; -- solo administración
 --                                               -- y dirección
