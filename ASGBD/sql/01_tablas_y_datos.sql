@@ -1,0 +1,197 @@
+-- ============================================================
+-- ASGBD · Tarea 1: estructura e inserción de datos
+-- Base de datos: NovaTech Servicios Informáticos S.L. (empresa ficticia)
+-- Script completo y reejecutable desde cero para MySQL 8 (AWS RDS).
+-- Todos los datos personales y bancarios son inventados.
+-- Contenido: 4 departamentos, 12 empleados, 15 clientes y 20 proyectos.
+-- OJO: al reejecutarlo se borra y se recrea la base de datos «novatech».
+-- ============================================================
+
+DROP DATABASE IF EXISTS novatech;
+CREATE DATABASE novatech
+    CHARACTER SET utf8mb4
+    COLLATE utf8mb4_unicode_ci;
+USE novatech;
+
+-- ------------------------------------------------------------
+-- Tabla: departamento
+-- ------------------------------------------------------------
+CREATE TABLE departamento (
+    id_departamento INT UNSIGNED AUTO_INCREMENT,
+    nombre          VARCHAR(80)  NOT NULL,
+    descripcion     VARCHAR(255) NULL,
+    CONSTRAINT pk_departamento PRIMARY KEY (id_departamento),
+    CONSTRAINT uq_departamento_nombre UNIQUE (nombre)
+) ENGINE = InnoDB
+  DEFAULT CHARACTER SET = utf8mb4
+  COLLATE = utf8mb4_unicode_ci;
+
+-- ------------------------------------------------------------
+-- Tabla: empleado
+-- ------------------------------------------------------------
+CREATE TABLE empleado (
+    id_empleado       INT UNSIGNED AUTO_INCREMENT,
+    nombre            VARCHAR(60)   NOT NULL,
+    apellidos         VARCHAR(100)  NOT NULL,
+    dni_nie           VARCHAR(9)    NOT NULL,
+    email_corporativo VARCHAR(120)  NOT NULL,
+    telefono          VARCHAR(15)   NOT NULL,
+    puesto            VARCHAR(80)   NOT NULL,
+    fecha_alta        DATE          NOT NULL,
+    salario           DECIMAL(10,2) NOT NULL,
+    iban_nomina       CHAR(24)      NOT NULL,
+    id_departamento   INT UNSIGNED  NOT NULL,
+    CONSTRAINT pk_empleado PRIMARY KEY (id_empleado),
+    CONSTRAINT uq_empleado_dni_nie UNIQUE (dni_nie),
+    CONSTRAINT uq_empleado_email UNIQUE (email_corporativo),
+    CONSTRAINT uq_empleado_iban UNIQUE (iban_nomina),
+    CONSTRAINT chk_empleado_salario CHECK (salario > 0),
+    CONSTRAINT fk_empleado_departamento
+        FOREIGN KEY (id_departamento)
+        REFERENCES departamento (id_departamento)
+        ON UPDATE CASCADE
+        ON DELETE RESTRICT
+) ENGINE = InnoDB
+  DEFAULT CHARACTER SET = utf8mb4
+  COLLATE = utf8mb4_unicode_ci;
+
+-- ------------------------------------------------------------
+-- Tabla: cliente
+-- ------------------------------------------------------------
+CREATE TABLE cliente (
+    id_cliente            INT UNSIGNED AUTO_INCREMENT,
+    nombre_razon_social   VARCHAR(120) NOT NULL,
+    nif_cif               VARCHAR(9)   NOT NULL,
+    email                 VARCHAR(120) NOT NULL,
+    telefono              VARCHAR(15)  NOT NULL,
+    direccion             VARCHAR(200) NOT NULL,
+    iban                  CHAR(24)     NOT NULL,
+    forma_pago            ENUM('Transferencia', 'Domiciliación', 'Tarjeta')
+                                       NOT NULL DEFAULT 'Transferencia',
+    fecha_alta            DATE         NOT NULL,
+    id_empleado_atencion  INT UNSIGNED NOT NULL,
+    CONSTRAINT pk_cliente PRIMARY KEY (id_cliente),
+    CONSTRAINT uq_cliente_nif_cif UNIQUE (nif_cif),
+    CONSTRAINT uq_cliente_email UNIQUE (email),
+    CONSTRAINT uq_cliente_iban UNIQUE (iban),
+    CONSTRAINT fk_cliente_empleado
+        FOREIGN KEY (id_empleado_atencion)
+        REFERENCES empleado (id_empleado)
+        ON UPDATE CASCADE
+        ON DELETE RESTRICT
+) ENGINE = InnoDB
+  DEFAULT CHARACTER SET = utf8mb4
+  COLLATE = utf8mb4_unicode_ci;
+
+-- ------------------------------------------------------------
+-- Tabla de negocio: proyecto
+-- ------------------------------------------------------------
+CREATE TABLE proyecto (
+    id_proyecto             INT UNSIGNED AUTO_INCREMENT,
+    nombre                  VARCHAR(120)  NOT NULL,
+    id_cliente              INT UNSIGNED  NOT NULL,
+    id_empleado_responsable INT UNSIGNED  NOT NULL,
+    fecha_inicio            DATE          NOT NULL,
+    fecha_fin_prevista      DATE          NULL,
+    importe                 DECIMAL(12,2) NOT NULL,
+    estado                  ENUM('Pendiente', 'En curso', 'Completado', 'Cancelado')
+                                          NOT NULL DEFAULT 'Pendiente',
+    descripcion             VARCHAR(255)  NULL,
+    CONSTRAINT pk_proyecto PRIMARY KEY (id_proyecto),
+    CONSTRAINT chk_proyecto_importe CHECK (importe >= 0),
+    CONSTRAINT chk_proyecto_fechas
+        CHECK (fecha_fin_prevista IS NULL OR fecha_fin_prevista >= fecha_inicio),
+    CONSTRAINT fk_proyecto_cliente
+        FOREIGN KEY (id_cliente)
+        REFERENCES cliente (id_cliente)
+        ON UPDATE CASCADE
+        ON DELETE RESTRICT,
+    CONSTRAINT fk_proyecto_empleado
+        FOREIGN KEY (id_empleado_responsable)
+        REFERENCES empleado (id_empleado)
+        ON UPDATE CASCADE
+        ON DELETE RESTRICT
+) ENGINE = InnoDB
+  DEFAULT CHARACTER SET = utf8mb4
+  COLLATE = utf8mb4_unicode_ci;
+
+-- Departamentos (4 registros)
+INSERT INTO departamento (id_departamento, nombre, descripcion) VALUES
+    (1, 'Sistemas y Redes', 'Administración de servidores, redes y soporte técnico'),
+    (2, 'Desarrollo', 'Desarrollo de aplicaciones y páginas web'),
+    (3, 'Comercial', 'Captación de clientes y gestión de ventas'),
+    (4, 'Administración', 'Contabilidad, nóminas y gestión administrativa');
+
+-- Empleados (12 registros)
+INSERT INTO empleado
+    (id_empleado, nombre, apellidos, dni_nie, email_corporativo, telefono,
+     puesto, fecha_alta, salario, iban_nomina, id_departamento)
+VALUES
+    (1, 'Lucía', 'Martín Vega', '10111111N', 'lucia.martin@novatech-ejemplo.es', '600100001', 'Administradora de sistemas', '2021-03-15', 2850.00, 'ES3099990001990000000001', 1),
+    (2, 'Marcos', 'Ruiz Delgado', '10222222X', 'marcos.ruiz@novatech-ejemplo.es', '600100002', 'Técnico de redes', '2022-06-01', 2350.00, 'ES1199990002990000000002', 1),
+    (3, 'Sara', 'López Herrero', '10333333P', 'sara.lopez@novatech-ejemplo.es', '600100003', 'Técnica de soporte', '2023-01-16', 1950.00, 'ES8999990003990000000003', 1),
+    (4, 'Diego', 'Fernández Soto', '10444444Y', 'diego.fernandez@novatech-ejemplo.es', '600100004', 'Desarrollador web', '2020-09-07', 2700.00, 'ES7099990004990000000004', 2),
+    (5, 'Nora', 'García Prieto', '10555555G', 'nora.garcia@novatech-ejemplo.es', '600100005', 'Desarrolladora de aplicaciones', '2022-02-14', 2650.00, 'ES5199990005990000000005', 2),
+    (6, 'Hugo', 'Moreno Cano', '10666666W', 'hugo.moreno@novatech-ejemplo.es', '600100006', 'Diseñador UX/UI', '2023-05-08', 2200.00, 'ES3299990006990000000006', 2),
+    (7, 'Elena', 'Torres Gil', '10777777T', 'elena.torres@novatech-ejemplo.es', '600100007', 'Comercial', '2021-11-22', 2100.00, 'ES1399990007990000000007', 3),
+    (8, 'Pablo', 'Navarro León', '10888888K', 'pablo.navarro@novatech-ejemplo.es', '600100008', 'Comercial', '2024-02-05', 2050.00, 'ES9199990008990000000008', 3),
+    (9, 'Carmen', 'Ortega Ruiz', '10999999L', 'carmen.ortega@novatech-ejemplo.es', '600100009', 'Responsable comercial', '2019-04-01', 3100.00, 'ES7299990009990000000009', 3),
+    (10, 'Iván', 'Serrano Paz', '11111110V', 'ivan.serrano@novatech-ejemplo.es', '600100010', 'Administrativo', '2022-10-03', 1850.00, 'ES5399990010990000000010', 4),
+    (11, 'Marta', 'Vidal Roca', '11222221S', 'marta.vidal@novatech-ejemplo.es', '600100011', 'Contable', '2020-01-20', 2400.00, 'ES3499990011990000000011', 4),
+    (12, 'Álvaro', 'Campos Nieto', '11333332J', 'alvaro.campos@novatech-ejemplo.es', '600100012', 'Responsable de administración', '2018-07-09', 3200.00, 'ES1599990012990000000012', 4);
+
+-- Clientes (15 registros)
+INSERT INTO cliente
+    (id_cliente, nombre_razon_social, nif_cif, email, telefono, direccion,
+     iban, forma_pago, fecha_alta, id_empleado_atencion)
+VALUES
+    (1, 'Talleres Horizonte S.L.', 'B10123453', 'contacto01@cliente-ejemplo.es', '947100001', 'Calle Industria 12, 09007 Burgos', 'ES7099990101990000000101', 'Transferencia', '2022-01-18', 7),
+    (2, 'Clínica Dental Sonríe S.L.', 'B10246908', 'contacto02@cliente-ejemplo.es', '947100002', 'Avenida de la Paz 45, 09004 Burgos', 'ES5199990102990000000102', 'Domiciliación', '2022-03-02', 7),
+    (3, 'Hotel Mirador del Río S.A.', 'B10370351', 'contacto03@cliente-ejemplo.es', '947100003', 'Paseo del Espolón 8, 09003 Burgos', 'ES3299990103990000000103', 'Transferencia', '2021-06-14', 9),
+    (4, 'Academia Aprende Más S.L.', 'B10493807', 'contacto04@cliente-ejemplo.es', '947100004', 'Calle San Pablo 21, 09002 Burgos', 'ES1399990104990000000104', 'Domiciliación', '2023-09-05', 8),
+    (5, 'Transportes Vega Norte S.L.', 'B10617256', 'contacto05@cliente-ejemplo.es', '947100005', 'Polígono Villalonquéjar, nave 14, 09001 Burgos', 'ES9199990105990000000105', 'Transferencia', '2020-11-30', 9),
+    (6, 'Restaurante La Brasa Feliz S.L.', 'B10740702', 'contacto06@cliente-ejemplo.es', '947100006', 'Calle Sombrerería 3, 09003 Burgos', 'ES7299990106990000000106', 'Tarjeta', '2024-01-22', 8),
+    (7, 'Inmobiliaria Llave Maestra S.L.', 'B10864155', 'contacto07@cliente-ejemplo.es', '947100007', 'Calle Vitoria 56, 09004 Burgos', 'ES5399990107990000000107', 'Transferencia', '2022-08-19', 7),
+    (8, 'Gimnasio Forma Total S.L.', 'B10987600', 'contacto08@cliente-ejemplo.es', '947100008', 'Avenida Cantabria 33, 09006 Burgos', 'ES3499990108990000000108', 'Domiciliación', '2023-02-27', 8),
+    (9, 'Papelería El Tintero S.L.', 'B11111051', 'contacto09@cliente-ejemplo.es', '947100009', 'Calle Almirante Bonifaz 10, 09003 Burgos', 'ES1599990109990000000109', 'Tarjeta', '2024-05-13', 7),
+    (10, 'Construcciones Piedra Viva S.A.', 'B11234507', 'contacto10@cliente-ejemplo.es', '947100010', 'Calle Madrid 70, 09001 Burgos', 'ES9399990110990000000110', 'Transferencia', '2019-10-07', 9),
+    (11, 'Farmacia Salud Natural S.L.', 'B11357951', 'contacto11@cliente-ejemplo.es', '947100011', 'Calle Francisco Grandmontagne 5, 09007 Burgos', 'ES7499990111990000000111', 'Domiciliación', '2022-12-01', 8),
+    (12, 'Taller Mecánico Rueda Libre S.L.', 'B11481405', 'contacto12@cliente-ejemplo.es', '947100012', 'Calle Alcalde Martín Cobos 18, 09007 Burgos', 'ES5599990112990000000112', 'Transferencia', '2023-06-20', 7),
+    (13, 'Escuela Infantil Arcoíris S.L.', 'B11604857', 'contacto13@cliente-ejemplo.es', '947100013', 'Calle Rosa Chacel 2, 09007 Burgos', 'ES3699990113990000000113', 'Domiciliación', '2024-03-11', 8),
+    (14, 'Seguros Protección Total S.A.', 'B11728300', 'contacto14@cliente-ejemplo.es', '947100014', 'Avenida del Cid Campeador 90, 09005 Burgos', 'ES1799990114990000000114', 'Transferencia', '2021-04-26', 9),
+    (15, 'Floristería Pétalos S.L.', 'B11851755', 'contacto15@cliente-ejemplo.es', '947100015', 'Calle Santander 6, 09004 Burgos', 'ES9599990115990000000115', 'Tarjeta', '2024-09-16', 7);
+
+-- Proyectos (20 registros)
+INSERT INTO proyecto
+    (id_proyecto, nombre, id_cliente, id_empleado_responsable, fecha_inicio,
+     fecha_fin_prevista, importe, estado, descripcion)
+VALUES
+    (1, 'Migración de servidores a la nube', 1, 1, '2025-01-13', '2025-03-28', 12500.00, 'Completado', 'Migración de servidores y copias de seguridad'),
+    (2, 'Nueva página web corporativa', 2, 4, '2025-02-03', '2025-04-11', 4800.00, 'Completado', 'Diseño y publicación de la web de la clínica'),
+    (3, 'Red wifi para clientes del hotel', 3, 2, '2025-02-17', '2025-05-30', 18900.00, 'Completado', 'Instalación de puntos de acceso en todas las plantas'),
+    (4, 'Plataforma de cursos online', 4, 5, '2025-03-03', '2025-07-18', 15200.00, 'Completado', 'Aula virtual con matrícula y pagos online'),
+    (5, 'Sistema de seguimiento de flota', 5, 1, '2025-03-24', '2025-08-29', 21400.00, 'Completado', 'Localización y control de vehículos de reparto'),
+    (6, 'Carta digital con códigos QR', 6, 6, '2025-04-07', '2025-05-16', 1900.00, 'Completado', 'Carta digital actualizable desde un panel'),
+    (7, 'Portal de búsqueda de viviendas', 7, 4, '2025-04-21', '2025-09-12', 9800.00, 'Completado', 'Buscador de inmuebles con filtros y mapa'),
+    (8, 'Aplicación de reserva de clases', 8, 5, '2025-05-05', '2025-08-22', 7600.00, 'Completado', 'Reservas y control de aforo desde el móvil'),
+    (9, 'Tienda online de papelería', 9, 6, '2025-05-19', '2025-10-03', 6400.00, 'En curso', 'Catálogo, carrito y pasarela de pago'),
+    (10, 'Gestión documental de obras', 10, 1, '2025-06-02', '2025-11-28', 17300.00, 'En curso', 'Archivo digital de planos, permisos y facturas'),
+    (11, 'Recordatorios automáticos a pacientes', 11, 3, '2025-06-16', '2025-09-19', 3200.00, 'Completado', 'Avisos por correo y SMS de recogida de medicación'),
+    (12, 'Programa de citas del taller', 12, 5, '2025-07-07', '2025-11-14', 8900.00, 'En curso', 'Agenda de reparaciones y avisos al cliente'),
+    (13, 'Comunicación con familias', 13, 4, '2025-09-01', '2025-12-19', 5400.00, 'En curso', 'Aplicación de mensajes y circulares para familias'),
+    (14, 'Auditoría de seguridad informática', 14, 1, '2025-09-15', '2025-12-12', 11800.00, 'En curso', 'Revisión de accesos, copias y vulnerabilidades'),
+    (15, 'Reservas online de ramos', 15, 6, '2025-09-29', '2025-12-05', 4100.00, 'En curso', 'Pedidos anticipados con recogida en tienda'),
+    (16, 'Mantenimiento informático anual', 1, 3, '2025-10-06', '2026-10-05', 7200.00, 'En curso', 'Soporte y mantenimiento de equipos durante un año'),
+    (17, 'Renovación de la red de oficinas', 10, 2, '2025-10-20', '2026-02-27', 13600.00, 'Pendiente', 'Cableado estructurado y nuevos conmutadores'),
+    (18, 'Aplicación de fidelización', 8, 5, '2025-11-03', '2026-03-20', 6900.00, 'Pendiente', 'Puntos y recompensas para socios del gimnasio'),
+    (19, 'Intranet para empleados', 3, 4, '2025-11-17', '2026-04-17', 10400.00, 'Pendiente', 'Turnos, nóminas y avisos internos del personal'),
+    (20, 'Copias de seguridad en la nube', 14, 2, '2025-12-01', '2026-01-30', 5600.00, 'Pendiente', 'Respaldo diario cifrado de los datos de la empresa');
+
+-- Comprobación rápida de registros insertados
+SELECT 'departamento' AS tabla, COUNT(*) AS registros FROM departamento
+UNION ALL
+SELECT 'empleado', COUNT(*) FROM empleado
+UNION ALL
+SELECT 'cliente', COUNT(*) FROM cliente
+UNION ALL
+SELECT 'proyecto', COUNT(*) FROM proyecto;

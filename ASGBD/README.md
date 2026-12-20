@@ -186,3 +186,18 @@ Para alcanzar el nivel 3 en los criterios correspondientes:
 - **Tarea 3:** vista que filtre filas según quién se conecta (`CURRENT_USER()`), por ejemplo cada comercial ve solo sus clientes.
 - **Tarea 5:** `require_secure_transport` activado en el grupo de parámetros y demostración de que una conexión sin SSL se rechaza.
  
+
+---
+
+## Contenido entregado en esta carpeta
+
+La estructura de arriba ya está creada, con este contenido:
+
+- [`sql/01_tablas_y_datos.sql`](sql/01_tablas_y_datos.sql) — Base de datos `novatech` de la empresa ficticia **NovaTech Servicios Informáticos S.L.**: tablas `departamento` (4 registros), `empleado` (12), `cliente` (15) y `proyecto` (20), con InnoDB, `utf8mb4`, claves primarias y ajenas, `NOT NULL` y `UNIQUE` en DNI/NIE, NIF/CIF y emails. Reejecutable desde cero.
+- [`sql/02_roles_y_usuarios.sql`](sql/02_roles_y_usuarios.sql) — Un rol por función (Administración, Comercial, Técnico y Dirección), usuarios con nombre de persona y host limitado a la IP privada de administración (sustituir la IP de ejemplo `10.0.1.50` antes de ejecutar), `SET DEFAULT ROLE` y permisos de escritura con `GRANT`. Sin contraseñas en el script: se generan con `IDENTIFIED BY RANDOM PASSWORD`.
+- [`sql/03_vistas.sql`](sql/03_vistas.sql) — Vistas que ocultan columnas sensibles, combinan tablas con `JOIN`, resumen con `GROUP BY` y filtran filas según `CURRENT_USER()`; `SELECT` solo al rol de cada función.
+- [`sql/04_cambios_y_bajas.sql`](sql/04_cambios_y_bajas.sql) — Cambio de puesto con `REVOKE` y baja con `ACCOUNT LOCK` + `DROP USER`, con `SHOW GRANTS` antes y después.
+- [`docs/memoria_base_de_datos.md`](docs/memoria_base_de_datos.md) — Apartado «Base de datos» de la memoria: empresa y funciones, matriz de permisos, explicación de cada vista y respuestas a las preguntas de las tareas 3 y 4.
+- [`docs/capturas/`](docs/capturas/) — Carpeta para las pruebas y evidencias (sin contraseñas); la lista de capturas a guardar está en el apartado 6 de la memoria.
+
+**Orden de ejecución** (con el usuario maestro): `01` → `02` → `03` → `04`.
