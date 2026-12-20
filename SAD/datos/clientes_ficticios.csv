@@ -1,1 +1,16 @@
-id,nombre,email,telefono
+id_cliente,nombre_usuario,email,fecha_alta,plan,genero_favorito
+1,ritmo_libre,usuario01@ejemplo.es,2025-01-14,gratuito,rock
+2,vinilo_azul,usuario02@ejemplo.es,2025-02-03,premium,jazz
+3,nota_alta,usuario03@ejemplo.es,2025-02-21,gratuito,pop
+4,bajo_profundo,usuario04@ejemplo.es,2025-03-08,gratuito,electrónica
+5,coro_infinito,usuario05@ejemplo.es,2025-03-27,premium,clásica
+6,tempo_justo,usuario06@ejemplo.es,2025-04-11,gratuito,indie
+7,arpegio,usuario07@ejemplo.es,2025-05-02,premium,folk
+8,distorsion,usuario08@ejemplo.es,2025-05-19,gratuito,metal
+9,melodia_sur,usuario09@ejemplo.es,2025-06-06,gratuito,flamenco
+10,beat_casero,usuario10@ejemplo.es,2025-06-24,premium,hip hop
+11,saxo_nocturno,usuario11@ejemplo.es,2025-07-15,gratuito,jazz
+12,estribillo,usuario12@ejemplo.es,2025-08-01,gratuito,pop
+13,sinfonia_9,usuario13@ejemplo.es,2025-09-10,premium,clásica
+14,riff_eterno,usuario14@ejemplo.es,2025-10-05,gratuito,rock
+15,onda_sonora,usuario15@ejemplo.es,2025-11-18,premium,electrónica
