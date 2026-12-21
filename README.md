@@ -15,7 +15,6 @@ La empresa del proyecto es **RyeNyt**, una aplicación de calificación de músi
 | Módulo | Estado | Pendiente |
 | --- | --- | --- |
 | ASGBD | Scripts SQL y memoria completos | Ejecutarlos en la RDS MySQL 8, anotar qué miembro lleva cada función y guardar las capturas |
-| ASO | Fase 1 y fase 2 preparadas: scripts, cron, user_data, Lambda, systemd, CloudWatch y EFS | Probarlo en las instancias AWS reales, repartir los apartados y guardar las evidencias |
 | SAD | Web publicada y bloques A a I completos | Las tres capturas F12 del banner, cerrar la autoauditoría en clase y la etiqueta `entrega-final` |
 
 Pendiente común: que cada miembro del equipo suba sus propios commits y
