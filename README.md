@@ -7,7 +7,6 @@ La empresa del proyecto es **RyeNyt**, una aplicación de calificación de músi
 ## Módulos
 
 - [`ASGBD/`](ASGBD/) — Base de datos interna de RyeNyt en AWS RDS: scripts SQL, roles, vistas y memoria.
-- [`ASO/`](ASO/) — Administración de sistemas: librería y scripts de copias, comprobación y apagado, cron, user_data y la fase 2 con Lambda, systemd, CloudWatch y EFS.
 - [`SAD/`](SAD/) — Web de RyeNyt y documentación de seguridad y protección de datos. Web publicada: https://alejor07.github.io/ProyectoASIR2/SAD/
 
 ## Estado actual (20 de diciembre de 2026)
