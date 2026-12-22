@@ -121,9 +121,3 @@ y
 ## Pendiente antes de la entrega
 
 - [ ] Las tres capturas F12 del banner en `evidencias/` (Alejo).
-- [ ] Revisión de esta autoauditoría por todo el equipo en clase y
-  correcciones que salgan de ella.
-- [ ] Commits propios de cada responsable, para que el historial
-  muestre el trabajo repartido.
-- [ ] Etiqueta `entrega-final` en el último commit.
-- [ ] Entrega del enlace del repositorio por Teams.
