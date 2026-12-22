@@ -6,7 +6,7 @@ IES Miguel Herrero Pereda · Entrega según indique el profesorado
 
 > Todos los datos de este repositorio son **inventados**. No hay contraseñas, claves ni datos de personas reales.
 
-Se crea en **AWS RDS (MySQL 8)** la base de datos interna de **RyeNyt** (RyeNyt, S.L., empresa ficticia de calificación de música), con sus departamentos, empleados, clientes y proyectos, controlando **quién puede ver qué**: cada función de la empresa (Administración, Comercial, Técnico y Dirección) tiene su rol, sus usuarios y sus vistas, y nadie accede a más datos de los que necesita (principio de mínimo privilegio). Esta base de datos se reutilizará en la **Parte 2** (migración a Amazon Aurora y monitorización).
+Se crea en **AWS RDS (MySQL 8)** la base de datos interna de **RyeNyt** (RyeNyt, S.L., empresa ficticia de calificación de música), con sus departamentos, empleados, clientes y evaluaciones, controlando **quién puede ver qué**: cada función de la empresa (Administración, Comercial, Evaluador musical y Dirección) tiene su rol, sus usuarios y sus vistas, y nadie accede a más datos de los que necesita (principio de mínimo privilegio). Esta base de datos se reutilizará en la **Parte 2** (migración a Amazon Aurora y monitorización).
 
 La explicación completa está en la memoria: [`docs/memoria_base_de_datos.md`](docs/memoria_base_de_datos.md).
 
@@ -27,9 +27,9 @@ La explicación completa está en la memoria: [`docs/memoria_base_de_datos.md`](
 
 ## Contenido
 
-- [`sql/01_tablas_y_datos.sql`](sql/01_tablas_y_datos.sql) — Base de datos `ryenyt`: `departamento` (5 registros), `empleado` (12), `cliente` (15) y `proyecto` (20), con InnoDB, `utf8mb4`, claves primarias y ajenas, `NOT NULL` y `UNIQUE` en DNI/NIE, NIF/CIF y emails. Reejecutable desde cero.
+- [`sql/01_tablas_y_datos.sql`](sql/01_tablas_y_datos.sql) — Base de datos `ryenyt`: `departamento` (5 registros), `empleado` (12), `cliente` (15) y `evaluacion` (20), con InnoDB, `utf8mb4`, claves primarias y ajenas, `NOT NULL` y `UNIQUE` en DNI/NIE, NIF/CIF y emails. Reejecutable desde cero.
 - [`sql/02_roles_y_usuarios.sql`](sql/02_roles_y_usuarios.sql) — Un rol por función, usuarios con nombre de persona y host limitado a la IP privada de administración, `SET DEFAULT ROLE` y permisos de escritura con `GRANT`. Sin contraseñas en el script: se generan con `IDENTIFIED BY RANDOM PASSWORD`.
-- [`sql/03_vistas.sql`](sql/03_vistas.sql) — Vistas que ocultan columnas sensibles, combinan tablas con `JOIN`, resumen con `GROUP BY` y filtran filas según `CURRENT_USER()` (cada comercial ve solo sus clientes y cada técnico solo sus proyectos). `SELECT` solo sobre las vistas de cada función.
+- [`sql/03_vistas.sql`](sql/03_vistas.sql) — Vistas que ocultan columnas sensibles, combinan tablas con `JOIN`, resumen con `GROUP BY` y filtran filas según `CURRENT_USER()` (cada comercial ve solo sus clientes y cada evaluador solo sus evaluaciones). `SELECT` solo sobre las vistas de cada función.
 - [`sql/04_cambios_y_bajas.sql`](sql/04_cambios_y_bajas.sql) — Cambio de puesto con `REVOKE` y baja con `ACCOUNT LOCK` + `DROP USER`, con `SHOW GRANTS` antes y después.
 - [`docs/memoria_base_de_datos.md`](docs/memoria_base_de_datos.md) — Empresa y funciones, matriz de permisos, explicación de cada vista y respuestas a las preguntas de las tareas 3 y 4.
 - [`docs/capturas/`](docs/capturas/) — Pruebas y evidencias (sin contraseñas).

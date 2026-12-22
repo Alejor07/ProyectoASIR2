@@ -28,7 +28,7 @@ USE ryenyt;
 CREATE ROLE IF NOT EXISTS
     'rol_administracion',
     'rol_comercial',
-    'rol_tecnico',
+    'rol_evaluador',
     'rol_direccion';
 
 -- ------------------------------------------------------------
@@ -50,21 +50,24 @@ GRANT SELECT (id_departamento) ON ryenyt.departamento TO 'rol_administracion';
 GRANT SELECT (id_empleado)     ON ryenyt.empleado     TO 'rol_administracion';
 GRANT SELECT (id_cliente)      ON ryenyt.cliente      TO 'rol_administracion';
 
--- Comercial: da de alta clientes y proyectos y actualiza sus datos.
+-- Comercial: da de alta clientes musicales y encargos de
+-- evaluación y actualiza sus datos.
 -- En cliente no puede modificar el NIF/CIF ni el IBAN ya registrados.
 GRANT INSERT ON ryenyt.cliente TO 'rol_comercial';
 GRANT UPDATE (nombre_razon_social, email, telefono, direccion,
               forma_pago, id_empleado_atencion)
     ON ryenyt.cliente TO 'rol_comercial';
-GRANT INSERT, UPDATE ON ryenyt.proyecto TO 'rol_comercial';
+GRANT INSERT, UPDATE ON ryenyt.evaluacion TO 'rol_comercial';
 GRANT SELECT (id_cliente)  ON ryenyt.cliente  TO 'rol_comercial';
-GRANT SELECT (id_proyecto) ON ryenyt.proyecto TO 'rol_comercial';
+GRANT SELECT (id_evaluacion) ON ryenyt.evaluacion TO 'rol_comercial';
 
--- Técnico: solo actualiza el avance de los proyectos en los que
--- trabaja; no puede crear proyectos ni tocar importes.
-GRANT UPDATE (estado, fecha_fin_prevista, descripcion)
-    ON ryenyt.proyecto TO 'rol_tecnico';
-GRANT SELECT (id_proyecto) ON ryenyt.proyecto TO 'rol_tecnico';
+-- Evaluador musical: solo actualiza el avance y la nota de
+-- las evaluaciones que lleva; no puede crear encargos ni
+-- tocar importes.
+GRANT UPDATE (estado, fecha_fin_prevista, nota_media,
+              num_calificaciones, descripcion)
+    ON ryenyt.evaluacion TO 'rol_evaluador';
+GRANT SELECT (id_evaluacion) ON ryenyt.evaluacion TO 'rol_evaluador';
 
 -- Dirección: sin permisos de escritura. Solo consulta los resúmenes
 -- que se le conceden en 03_vistas.sql.
@@ -101,11 +104,11 @@ SET DEFAULT ROLE 'rol_comercial' TO 'elena.torres'@'10.0.1.50';
 GRANT 'rol_comercial' TO 'pablo.navarro'@'10.0.1.50';
 SET DEFAULT ROLE 'rol_comercial' TO 'pablo.navarro'@'10.0.1.50';
 
-GRANT 'rol_tecnico' TO 'lucia.martin'@'10.0.1.50';
-SET DEFAULT ROLE 'rol_tecnico' TO 'lucia.martin'@'10.0.1.50';
+GRANT 'rol_evaluador' TO 'lucia.martin'@'10.0.1.50';
+SET DEFAULT ROLE 'rol_evaluador' TO 'lucia.martin'@'10.0.1.50';
 
-GRANT 'rol_tecnico' TO 'hugo.moreno'@'10.0.1.50';
-SET DEFAULT ROLE 'rol_tecnico' TO 'hugo.moreno'@'10.0.1.50';
+GRANT 'rol_evaluador' TO 'hugo.moreno'@'10.0.1.50';
+SET DEFAULT ROLE 'rol_evaluador' TO 'hugo.moreno'@'10.0.1.50';
 
 GRANT 'rol_direccion' TO 'alvaro.campos'@'10.0.1.50';
 SET DEFAULT ROLE 'rol_direccion' TO 'alvaro.campos'@'10.0.1.50';
@@ -116,7 +119,7 @@ SET DEFAULT ROLE 'rol_direccion' TO 'alvaro.campos'@'10.0.1.50';
 -- ------------------------------------------------------------
 SHOW GRANTS FOR 'rol_administracion';
 SHOW GRANTS FOR 'rol_comercial';
-SHOW GRANTS FOR 'rol_tecnico';
+SHOW GRANTS FOR 'rol_evaluador';
 SHOW GRANTS FOR 'rol_direccion';
 
 SHOW GRANTS FOR 'marta.vidal'@'10.0.1.50';

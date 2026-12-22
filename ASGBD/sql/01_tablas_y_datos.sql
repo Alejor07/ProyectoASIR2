@@ -3,7 +3,7 @@
 -- Base de datos: RyeNyt, S.L. (empresa ficticia de calificación de música)
 -- Script completo y reejecutable desde cero para MySQL 8 (AWS RDS).
 -- Todos los datos personales y bancarios son inventados.
--- Contenido: 5 departamentos, 12 empleados, 15 clientes y 20 proyectos.
+-- Contenido: 5 departamentos, 12 empleados, 15 clientes musicales y 20 evaluaciones de obras.
 -- OJO: al reejecutarlo se borra y se recrea la base de datos «ryenyt».
 -- ============================================================
 
@@ -84,29 +84,44 @@ CREATE TABLE cliente (
   COLLATE = utf8mb4_unicode_ci;
 
 -- ------------------------------------------------------------
--- Tabla de negocio: proyecto
+-- Tabla de negocio: evaluacion
+-- Cada registro es un encargo de calificación de una obra o
+-- catálogo musical para un cliente: qué se evalúa (título, tipo
+-- de obra, artista y género), quién lo encarga, qué evaluador
+-- lo lleva, cuánto cuesta y qué nota media obtiene en RyeNyt.
 -- ------------------------------------------------------------
-CREATE TABLE proyecto (
-    id_proyecto             INT UNSIGNED AUTO_INCREMENT,
-    nombre                  VARCHAR(120)  NOT NULL,
+CREATE TABLE evaluacion (
+    id_evaluacion           INT UNSIGNED AUTO_INCREMENT,
+    titulo_obra             VARCHAR(120)  NOT NULL,
+    tipo_obra               ENUM('Álbum', 'Canción', 'Concierto',
+                                 'Catálogo', 'Festival', 'Directo')
+                                          NOT NULL,
+    artista                 VARCHAR(120)  NOT NULL,
+    genero                  VARCHAR(60)   NOT NULL,
     id_cliente              INT UNSIGNED  NOT NULL,
-    id_empleado_responsable INT UNSIGNED  NOT NULL,
+    id_empleado_responsable INT UNSIGNED  NOT NULL
+        COMMENT 'Evaluador musical responsable del encargo',
     fecha_inicio            DATE          NOT NULL,
     fecha_fin_prevista      DATE          NULL,
     importe                 DECIMAL(12,2) NOT NULL,
     estado                  ENUM('Pendiente', 'En curso', 'Completado', 'Cancelado')
                                           NOT NULL DEFAULT 'Pendiente',
+    nota_media              DECIMAL(3,1)  NULL
+        COMMENT 'Nota media de la comunidad en RyeNyt (0 a 10); NULL si aún no hay calificaciones',
+    num_calificaciones      INT UNSIGNED  NOT NULL DEFAULT 0,
     descripcion             VARCHAR(255)  NULL,
-    CONSTRAINT pk_proyecto PRIMARY KEY (id_proyecto),
-    CONSTRAINT chk_proyecto_importe CHECK (importe >= 0),
-    CONSTRAINT chk_proyecto_fechas
+    CONSTRAINT pk_evaluacion PRIMARY KEY (id_evaluacion),
+    CONSTRAINT chk_evaluacion_importe CHECK (importe >= 0),
+    CONSTRAINT chk_evaluacion_fechas
         CHECK (fecha_fin_prevista IS NULL OR fecha_fin_prevista >= fecha_inicio),
-    CONSTRAINT fk_proyecto_cliente
+    CONSTRAINT chk_evaluacion_nota
+        CHECK (nota_media IS NULL OR nota_media BETWEEN 0 AND 10),
+    CONSTRAINT fk_evaluacion_cliente
         FOREIGN KEY (id_cliente)
         REFERENCES cliente (id_cliente)
         ON UPDATE CASCADE
         ON DELETE RESTRICT,
-    CONSTRAINT fk_proyecto_empleado
+    CONSTRAINT fk_evaluacion_empleado
         FOREIGN KEY (id_empleado_responsable)
         REFERENCES empleado (id_empleado)
         ON UPDATE CASCADE
@@ -117,8 +132,8 @@ CREATE TABLE proyecto (
 
 -- Departamentos (5 registros)
 INSERT INTO departamento (id_departamento, nombre, descripcion) VALUES
-    (1, 'Plataforma y Datos', 'Infraestructura, datos de calificaciones y soporte a usuarios'),
-    (2, 'Desarrollo', 'Aplicación web y móvil de calificación de música'),
+    (1, 'Evaluación y Catálogo', 'Evaluadores musicales, fichas de artistas y control de calificaciones'),
+    (2, 'Plataforma y Desarrollo', 'Aplicación web y móvil de calificación de música e infraestructura'),
     (3, 'Comercial y Alianzas', 'Sellos, artistas, festivales, medios y gestión de ventas'),
     (4, 'Administración', 'Contabilidad, nóminas y gestión administrativa'),
     (5, 'Dirección', 'Dirección y supervisión general de la empresa');
@@ -128,9 +143,9 @@ INSERT INTO empleado
     (id_empleado, nombre, apellidos, dni_nie, email_corporativo, telefono,
      puesto, fecha_alta, salario_mensual, iban_nomina, id_departamento)
 VALUES
-    (1, 'Lucía', 'Martín Vega', '10111111N', 'lucia.martin@ryenyt-ejemplo.es', '600100001', 'Responsable de plataforma', '2021-03-15', 2850.00, 'ES3099990001990000000001', 1),
-    (2, 'Marcos', 'Ruiz Delgado', '10222222X', 'marcos.ruiz@ryenyt-ejemplo.es', '600100002', 'Técnico de datos', '2022-06-01', 2350.00, 'ES1199990002990000000002', 1),
-    (3, 'Sara', 'López Herrero', '10333333P', 'sara.lopez@ryenyt-ejemplo.es', '600100003', 'Técnica de soporte a usuarios', '2023-01-16', 1950.00, 'ES8999990003990000000003', 1),
+    (1, 'Lucía', 'Martín Vega', '10111111N', 'lucia.martin@ryenyt-ejemplo.es', '600100001', 'Responsable de evaluación musical', '2021-03-15', 2850.00, 'ES3099990001990000000001', 1),
+    (2, 'Marcos', 'Ruiz Delgado', '10222222X', 'marcos.ruiz@ryenyt-ejemplo.es', '600100002', 'Evaluador musical', '2022-06-01', 2350.00, 'ES1199990002990000000002', 1),
+    (3, 'Sara', 'López Herrero', '10333333P', 'sara.lopez@ryenyt-ejemplo.es', '600100003', 'Analista de catálogo musical', '2023-01-16', 1950.00, 'ES8999990003990000000003', 1),
     (4, 'Diego', 'Fernández Soto', '10444444Y', 'diego.fernandez@ryenyt-ejemplo.es', '600100004', 'Desarrollador web', '2020-09-07', 2700.00, 'ES7099990004990000000004', 2),
     (5, 'Nora', 'García Prieto', '10555555G', 'nora.garcia@ryenyt-ejemplo.es', '600100005', 'Desarrolladora de la aplicación', '2022-02-14', 2650.00, 'ES5199990005990000000005', 2),
     (6, 'Hugo', 'Moreno Cano', '10666666W', 'hugo.moreno@ryenyt-ejemplo.es', '600100006', 'Diseñador UX/UI', '2023-05-08', 2200.00, 'ES3299990006990000000006', 2),
@@ -162,31 +177,32 @@ VALUES
     (14, 'Revista Ritmo Total S.A.', 'A11728300', 'contacto14@cliente-ejemplo.es', '947100014', 'Avenida del Cid Campeador 90, 09005 Burgos', 'ES1799990114990000000114', 'Transferencia', '2021-04-26', 9),
     (15, 'Promotora Pétalos S.L.', 'B11851755', 'contacto15@cliente-ejemplo.es', '947100015', 'Calle Santander 6, 09004 Burgos', 'ES9599990115990000000115', 'Tarjeta', '2024-09-16', 7);
 
--- Proyectos (20 registros)
-INSERT INTO proyecto
-    (id_proyecto, nombre, id_cliente, id_empleado_responsable, fecha_inicio,
-     fecha_fin_prevista, importe, estado, descripcion)
+-- Evaluaciones (20 registros)
+INSERT INTO evaluacion
+    (id_evaluacion, titulo_obra, tipo_obra, artista, genero, id_cliente,
+     id_empleado_responsable, fecha_inicio, fecha_fin_prevista, importe,
+     estado, nota_media, num_calificaciones, descripcion)
 VALUES
-    (1, 'Informe de calificaciones del catálogo', 1, 1, '2026-01-12', '2026-03-27', 12500.00, 'Completado', 'Análisis de notas y reseñas de los lanzamientos del sello'),
-    (2, 'Ficha verificada de artista', 2, 4, '2026-02-02', '2026-04-10', 4800.00, 'Completado', 'Página verificada con discografía y calificaciones'),
-    (3, 'Ranking de directos del festival', 3, 2, '2026-02-16', '2026-05-29', 18900.00, 'Completado', 'Calificación de actuaciones y lista de mejor valorados'),
-    (4, 'Listas de escucha valoradas del curso', 4, 5, '2026-03-02', '2026-07-17', 15200.00, 'Completado', 'Listas por nivel con notas del alumnado'),
-    (5, 'Panel de audiencia del festival', 5, 1, '2026-03-23', '2026-08-28', 21400.00, 'Completado', 'Datos agregados de gustos y calificaciones del público'),
-    (6, 'Calificación de conciertos con códigos QR', 6, 6, '2026-04-06', '2026-05-15', 1900.00, 'Completado', 'QR en sala para puntuar la actuación al salir'),
-    (7, 'Buscador de lanzamientos valorados', 7, 4, '2026-04-20', '2026-09-11', 9800.00, 'Completado', 'Catálogo editorial ordenado por nota de la comunidad'),
-    (8, 'Reserva de sesiones de grabación', 8, 5, '2026-05-04', '2026-08-21', 7600.00, 'Completado', 'Reservas del estudio con reseñas de artistas'),
-    (9, 'Valoraciones de instrumentos en tienda', 9, 6, '2026-08-31', '2027-01-15', 6400.00, 'En curso', 'Fichas de instrumentos con notas de compradores'),
-    (10, 'Gestión documental de derechos musicales', 10, 1, '2026-09-14', '2027-02-26', 17300.00, 'En curso', 'Archivo de contratos, licencias y facturas'),
-    (11, 'Boletín de novedades mejor valoradas', 11, 3, '2026-09-28', '2026-12-11', 3200.00, 'Completado', 'Envío semanal con los lanzamientos mejor puntuados'),
-    (12, 'Agenda de reparación de instrumentos', 12, 5, '2026-10-05', '2027-02-12', 8900.00, 'En curso', 'Citas de luthería y avisos al cliente'),
-    (13, 'Listas de clase y comunicación con familias', 13, 4, '2026-10-19', '2027-01-29', 5400.00, 'En curso', 'Escuchas valoradas y circulares para familias'),
-    (14, 'Auditoría de calificaciones falsas', 14, 1, '2026-11-02', '2027-01-22', 11800.00, 'En curso', 'Detección de cuentas y notas fraudulentas'),
-    (15, 'Campaña de descubrimiento de artistas', 15, 6, '2026-11-16', '2026-12-23', 4100.00, 'En curso', 'Promoción de artistas emergentes mejor valorados'),
-    (16, 'Mantenimiento anual de la ficha del sello', 1, 3, '2026-11-30', '2027-11-29', 7200.00, 'En curso', 'Actualización de catálogo y soporte durante un año'),
-    (17, 'Integración del catálogo editorial', 10, 2, '2027-01-11', '2027-03-26', 13600.00, 'Pendiente', 'Carga automática de lanzamientos y metadatos'),
-    (18, 'Programa de fidelización del estudio', 8, 5, '2027-01-25', '2027-05-14', 6900.00, 'Pendiente', 'Puntos y recompensas para artistas habituales'),
-    (19, 'Intranet para el equipo del festival', 3, 4, '2027-02-08', '2027-06-18', 10400.00, 'Pendiente', 'Turnos, acreditaciones y avisos internos del personal'),
-    (20, 'Copias de seguridad del catálogo', 14, 2, '2027-02-22', '2027-03-26', 5600.00, 'Pendiente', 'Respaldo diario cifrado de calificaciones y reseñas');
+    (1, 'Marea Alta', 'Álbum', 'Los Faros del Norte', 'Indie rock', 1, 1, '2026-01-12', '2026-03-27', 12500.00, 'Completado', 8.4, 15230, 'Informe de calificaciones del álbum para el sello'),
+    (2, 'Neón en la Piel', 'Canción', 'Valeria Quintana', 'Pop', 2, 2, '2026-02-02', '2026-04-10', 4800.00, 'Completado', 7.9, 9840, 'Ficha verificada y nota de la comunidad del sencillo'),
+    (3, 'Directos del Mirador 2026', 'Festival', 'Varios artistas', 'Rock', 3, 3, '2026-02-16', '2026-05-29', 18900.00, 'Completado', 8.1, 22150, 'Calificación de actuaciones y ranking del festival'),
+    (4, 'Escuchas para el Aula', 'Catálogo', 'Varios artistas', 'Clásica', 4, 1, '2026-03-02', '2026-07-17', 15200.00, 'Completado', 9.0, 6340, 'Listas por nivel con notas del alumnado'),
+    (5, 'Vega Norte en Directo', 'Festival', 'Varios artistas', 'Electrónica', 5, 2, '2026-03-23', '2026-08-28', 21400.00, 'Completado', 7.6, 18720, 'Panel de audiencia y gustos del público del festival'),
+    (6, 'La Brasa Sessions', 'Concierto', 'Trío Almendro', 'Jazz', 6, 3, '2026-04-06', '2026-05-15', 1900.00, 'Completado', 8.8, 3120, 'QR en sala para puntuar la actuación al salir'),
+    (7, 'Catálogo Llave Maestra', 'Catálogo', 'Varios artistas', 'Folk', 7, 1, '2026-04-20', '2026-09-11', 9800.00, 'Completado', 8.2, 7450, 'Catálogo editorial ordenado por nota de la comunidad'),
+    (8, 'Sesiones Forma Total', 'Álbum', 'Cuarteto Bruma', 'Jazz fusión', 8, 2, '2026-05-04', '2026-08-21', 7600.00, 'Completado', 8.6, 4980, 'Reseñas y nota media de las sesiones grabadas'),
+    (9, 'Instrumentos con Nota', 'Catálogo', 'Varios artistas', 'Varios', 9, 3, '2026-08-31', '2027-01-15', 6400.00, 'En curso', 7.4, 2860, 'Fichas de instrumentos con notas de compradores'),
+    (10, 'Archivo Sonoro Piedra Viva', 'Catálogo', 'Varios artistas', 'Rock progresivo', 10, 1, '2026-09-14', '2027-02-26', 17300.00, 'En curso', NULL, 0, 'Evaluación del archivo histórico del sello'),
+    (11, 'Novedades Onda Natural', 'Canción', 'Laia Montes', 'Cantautora', 11, 2, '2026-09-28', '2026-12-11', 3200.00, 'Completado', 8.0, 11240, 'Boletín semanal con los lanzamientos mejor puntuados'),
+    (12, 'Taller Rueda Libre', 'Directo', 'Dúo Candela', 'Flamenco fusión', 12, 3, '2026-10-05', '2027-02-12', 8900.00, 'En curso', 8.3, 1540, 'Valoraciones de las sesiones acústicas del taller'),
+    (13, 'Arcoíris Musical', 'Catálogo', 'Varios artistas', 'Infantil', 13, 1, '2026-10-19', '2027-01-29', 5400.00, 'En curso', 9.2, 4210, 'Escuchas valoradas para las clases de la escuela'),
+    (14, 'Ritmo Total: Especial', 'Álbum', 'Norte Eléctrico', 'Electrónica', 14, 2, '2026-11-02', '2027-01-22', 11800.00, 'En curso', 7.1, 13680, 'Auditoría de calificaciones falsas del lanzamiento'),
+    (15, 'Pétalos Emergentes', 'Canción', 'Alma Rota', 'Indie pop', 15, 3, '2026-11-16', '2026-12-23', 4100.00, 'En curso', 8.5, 8930, 'Campaña de descubrimiento de artistas emergentes'),
+    (16, 'Marea Alta: Edición Deluxe', 'Álbum', 'Los Faros del Norte', 'Indie rock', 1, 1, '2026-11-30', '2027-11-29', 7200.00, 'En curso', 8.4, 16750, 'Mantenimiento anual de la ficha y notas del sello'),
+    (17, 'Fondo Editorial Completo', 'Catálogo', 'Varios artistas', 'Clásica', 10, 2, '2027-01-11', '2027-03-26', 13600.00, 'Pendiente', NULL, 0, 'Carga y evaluación automática del catálogo editorial'),
+    (18, 'Forma Total en Vivo', 'Concierto', 'Cuarteto Bruma', 'Jazz fusión', 8, 3, '2027-01-25', '2027-05-14', 6900.00, 'Pendiente', NULL, 0, 'Programa de fidelización y notas del directo'),
+    (19, 'Mirador Backstage', 'Festival', 'Varios artistas', 'Rock', 3, 1, '2027-02-08', '2027-06-18', 10400.00, 'Pendiente', NULL, 0, 'Evaluación de directos y acreditaciones del festival'),
+    (20, 'Respaldo del Catálogo', 'Catálogo', 'Varios artistas', 'Varios', 14, 2, '2027-02-22', '2027-03-26', 5600.00, 'Pendiente', NULL, 0, 'Revisión de integridad de calificaciones y reseñas');
 
 -- Comprobación rápida de registros insertados
 SELECT 'departamento' AS tabla, COUNT(*) AS registros FROM departamento
@@ -195,4 +211,4 @@ SELECT 'empleado', COUNT(*) FROM empleado
 UNION ALL
 SELECT 'cliente', COUNT(*) FROM cliente
 UNION ALL
-SELECT 'proyecto', COUNT(*) FROM proyecto;
+SELECT 'evaluacion', COUNT(*) FROM evaluacion;

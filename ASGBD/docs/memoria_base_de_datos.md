@@ -6,16 +6,16 @@
 
 ## 1. Descripción de la empresa y sus funciones
 
-La empresa ficticia es **RyeNyt, S.L.**, la empresa de **RyeNyt**, una aplicación de calificación de música: los usuarios puntúan y reseñan canciones y álbumes, consultan rankings de la comunidad y descubren música nueva. Sus clientes son sellos, artistas, festivales, salas, medios y otros negocios musicales que contratan fichas verificadas, informes de calificaciones y campañas de descubrimiento. Su base de datos interna, `ryenyt`, guarda los departamentos, los empleados, los clientes y los proyectos que se realizan para cada cliente.
+La empresa ficticia es **RyeNyt, S.L.**, la empresa de **RyeNyt**, una aplicación de calificación de música: los usuarios puntúan y reseñan canciones y álbumes, consultan rankings de la comunidad y descubren música nueva. Sus clientes son sellos, artistas, festivales, salas, medios y otros negocios musicales que contratan fichas verificadas, informes de calificaciones y campañas de descubrimiento. Su base de datos interna, `ryenyt`, guarda los departamentos, los empleados, los clientes y las evaluaciones de obras musicales que se realizan para cada cliente.
 
 Las funciones de la empresa, cada una con necesidades de datos distintas, son:
 
 | Función | Qué hace | Qué datos necesita | Qué NO debe ver |
 |---|---|---|---|
-| **Administración** | Nóminas, contabilidad y gestión administrativa | Empleados completos (incluidos salario e IBAN de nómina), clientes y proyectos | — (es la única función con acceso a salarios e IBAN) |
-| **Comercial** | Capta clientes musicales y vende proyectos | Solo sus clientes (sin IBAN), los proyectos de esos clientes y su importe, contacto de empleados | Salarios, DNI e IBAN de empleados; IBAN y datos de clientes que no atiende |
-| **Técnico** | Ejecuta los proyectos (plataforma, datos y desarrollo de la aplicación) | Solo sus proyectos, contacto de empleados | Datos de clientes más allá del nombre, salarios, DNI, IBAN e importes |
-| **Dirección** | Supervisa la empresa | Resúmenes por departamento, por estado de proyecto e importe por cliente; detalle de proyectos | Datos personales y bancarios individuales |
+| **Administración** | Nóminas, contabilidad y gestión administrativa | Empleados completos (incluidos salario e IBAN de nómina), clientes y evaluaciones | — (es la única función con acceso a salarios e IBAN) |
+| **Comercial** | Capta clientes musicales y vende encargos de evaluación | Solo sus clientes (sin IBAN), las evaluaciones de esos clientes y su importe, contacto de empleados | Salarios, DNI e IBAN de empleados; IBAN y datos de clientes que no atiende |
+| **Evaluador** | Evalúa obras y catálogos musicales y controla sus calificaciones | Solo sus evaluaciones, contacto de empleados | Datos de clientes más allá del nombre, salarios, DNI, IBAN e importes |
+| **Dirección** | Supervisa la empresa | Resúmenes por departamento, por estado de evaluación e importe por cliente; detalle de evaluaciones | Datos personales y bancarios individuales |
 
 El diseño sigue el **principio de mínimo privilegio**: cada función accede solo a los datos que necesita, la lectura se concede sobre **vistas** y no sobre las tablas, y ningún usuario tiene `ALL PRIVILEGES` ni `WITH GRANT OPTION`. El usuario maestro solo se usa para administrar.
 
@@ -28,7 +28,7 @@ Script: [`sql/01_tablas_y_datos.sql`](../sql/01_tablas_y_datos.sql) — crea la 
 | `departamento` | identificador, nombre (único), descripción | 5 |
 | `empleado` | identificador, nombre, apellidos, DNI/NIE (único), email corporativo (único), teléfono, puesto, fecha de alta, **salario mensual**, **IBAN de la nómina**, departamento (FK) | 12 |
 | `cliente` | identificador, nombre o razón social, NIF/CIF (único), email (único), teléfono, dirección, **IBAN**, forma de pago, fecha de alta, empleado que lo atiende (FK) | 15 |
-| `proyecto` (tabla de negocio) | identificador, nombre, cliente (FK), empleado responsable (FK), fecha de inicio, fecha fin prevista, importe, estado, descripción | 20 |
+| `evaluacion` (tabla de negocio: encargos de calificación musical) | identificador, título de la obra, tipo de obra, artista, género, cliente (FK), evaluador responsable (FK), fecha de inicio, fecha fin prevista, importe, estado, nota media, número de calificaciones, descripción | 20 |
 
 Todas las columnas obligatorias llevan `NOT NULL`, las relaciones se controlan con claves ajenas (`ON UPDATE CASCADE`, `ON DELETE RESTRICT`) y hay restricciones `CHECK` para que el salario sea positivo, el importe no sea negativo y la fecha fin no sea anterior a la de inicio.
 
@@ -38,41 +38,41 @@ Script: [`sql/02_roles_y_usuarios.sql`](../sql/02_roles_y_usuarios.sql) (roles, 
 
 En la matriz, `S` = SELECT, `I` = INSERT, `U` = UPDATE, `—` = sin permiso. **Nadie tiene DELETE, y la lectura de datos se hace sobre las vistas, no sobre las tablas** (con la única excepción del identificador, nota ³).
 
-| Objeto | Administración | Comercial | Técnico | Dirección |
+| Objeto | Administración | Comercial | Evaluador | Dirección |
 |---|---|---|---|---|
 | `departamento` (tabla) | I, U, S³ | — | — | — |
 | `empleado` (tabla) | I, U, S³ | — | — | — |
 | `cliente` (tabla) | I, U, S³ | I, U¹, S³ | — | — |
-| `proyecto` (tabla) | — | I, U, S³ | U², S³ | — |
+| `evaluacion` (tabla) | — | I, U, S³ | U², S³ | — |
 | `v_nominas` | S | — | — | — |
 | `v_empleados_contacto` | S | S | S | — |
 | `v_clientes_sin_iban` | S | — | — | — |
 | `v_mis_clientes` | — | S | — | — |
-| `v_proyectos_mis_clientes` | — | S | — | — |
+| `v_evaluaciones_mis_clientes` | — | S | — | — |
 | `v_importe_mis_clientes` | — | S | — | — |
-| `v_proyectos_detalle` | S | — | — | S |
-| `v_mis_proyectos` | — | — | S | — |
+| `v_evaluaciones_detalle` | S | — | — | S |
+| `v_mis_evaluaciones` | — | — | S | — |
 | `v_resumen_departamentos` | S | — | — | S |
-| `v_resumen_proyectos_estado` | — | — | — | S |
+| `v_resumen_evaluaciones_estado` | — | — | — | S |
 | `v_importe_por_cliente` | — | — | — | S |
 
 ¹ Comercial no puede modificar el NIF/CIF ni el IBAN de un cliente ya registrado (permiso de UPDATE por columnas).
-² Técnico solo puede actualizar `estado`, `fecha_fin_prevista` y `descripcion` de los proyectos (permiso de UPDATE por columnas).
-³ `SELECT` solo sobre la columna identificador de la tabla (`id_departamento`, `id_empleado`, `id_cliente` o `id_proyecto`). MySQL lo exige para localizar la fila en el `WHERE` de un `UPDATE`; no permite ver ningún dato de la tabla, cuya lectura se hace siempre a través de las vistas.
+² Evaluador solo puede actualizar `estado`, `fecha_fin_prevista` y `descripcion` de las evaluaciones (permiso de UPDATE por columnas: estado, fecha fin prevista, nota media, número de calificaciones y descripción).
+³ `SELECT` solo sobre la columna identificador de la tabla (`id_departamento`, `id_empleado`, `id_cliente` o `id_evaluacion`). MySQL lo exige para localizar la fila en el `WHERE` de un `UPDATE`; no permite ver ningún dato de la tabla, cuya lectura se hace siempre a través de las vistas.
 
-Justificación de los permisos de escritura: Administración da de alta empleados y clientes y mantiene sus datos; Comercial registra clientes y proyectos nuevos; Técnico actualiza el avance de su trabajo; Dirección no escribe, solo consulta resúmenes.
+Justificación de los permisos de escritura: Administración da de alta empleados y clientes y mantiene sus datos; Comercial registra clientes y evaluaciones nuevos; Evaluador actualiza el avance de su trabajo; Dirección no escribe, solo consulta resúmenes.
 
 ### Roles y usuarios
 
-Un rol por función (`rol_administracion`, `rol_comercial`, `rol_tecnico`, `rol_direccion`) y al menos un usuario con nombre de persona por función, con el rol asignado y activado por defecto con `SET DEFAULT ROLE` (se comprueba con `SELECT CURRENT_ROLE();`):
+Un rol por función (`rol_administracion`, `rol_comercial`, `rol_evaluador`, `rol_direccion`) y al menos un usuario con nombre de persona por función, con el rol asignado y activado por defecto con `SET DEFAULT ROLE` (se comprueba con `SELECT CURRENT_ROLE();`):
 
 | Usuario | Función | Rol |
 |---|---|---|
 | `marta.vidal` | Administración | `rol_administracion` |
 | `elena.torres` | Comercial | `rol_comercial` |
-| `pablo.navarro` | Comercial → Técnico (cambio de puesto, Tarea 4) | `rol_comercial` → `rol_tecnico` |
-| `lucia.martin` | Técnico | `rol_tecnico` |
-| `hugo.moreno` | Técnico (baja, Tarea 4) | `rol_tecnico` |
+| `pablo.navarro` | Comercial → Evaluador musical (cambio de puesto, Tarea 4) | `rol_comercial` → `rol_evaluador` |
+| `lucia.martin` | Evaluador | `rol_evaluador` |
+| `hugo.moreno` | Evaluador (baja, Tarea 4) | `rol_evaluador` |
 | `alvaro.campos` | Dirección | `rol_direccion` |
 
 Reparto entre los miembros del equipo (cada uno se encarga de una función completa: rol, usuario, vista y pruebas; anotarlo también en el registro individual):
@@ -81,7 +81,7 @@ Reparto entre los miembros del equipo (cada uno se encarga de una función compl
 |---|---|
 | Administración | _pendiente de anotar_ |
 | Comercial | _pendiente de anotar_ |
-| Técnico | _pendiente de anotar_ |
+| Evaluador | _pendiente de anotar_ |
 | Dirección | _pendiente de anotar_ |
 
 Seguridad de las cuentas:
@@ -96,19 +96,19 @@ Script: [`sql/03_vistas.sql`](../sql/03_vistas.sql). Se cubren los tres tipos pe
 
 | Vista | Tipo | Función que la usa | Por qué necesita esos datos y no otros |
 |---|---|---|---|
-| `v_empleados_contacto` | Oculta columnas | Comercial, Técnico, Administración | Para contactar con compañeros basta nombre, email, teléfono, puesto y departamento; el DNI, el salario y el IBAN quedan fuera |
+| `v_empleados_contacto` | Oculta columnas | Comercial, Evaluador, Administración | Para contactar con compañeros basta nombre, email, teléfono, puesto y departamento; el DNI, el salario y el IBAN quedan fuera |
 | `v_clientes_sin_iban` | Oculta columnas | Administración | Para gestionar la cartera completa se necesitan los datos de contacto y la forma de pago, pero no el IBAN del cliente |
-| `v_proyectos_detalle` | Combina tablas (`JOIN`) | Administración, Dirección | Muestra cada proyecto con su cliente, responsable y departamento sin consultar tres tablas ni exponer datos sensibles. Comercial y Técnico no la tienen: ven solo lo suyo con las vistas filtradas |
+| `v_evaluaciones_detalle` | Combina tablas (`JOIN`) | Administración, Dirección | Muestra cada evaluación con su obra, artista, género, cliente, evaluador y departamento sin consultar tres tablas ni exponer datos sensibles. Comercial y Evaluador no la tienen: ven solo lo suyo con las vistas filtradas |
 | `v_nominas` | Oculta columnas (sensible) | Solo Administración | Es la única vista con salario mensual e IBAN, porque Administración los necesita para pagar las nóminas; incluye la antigüedad en años calculada con `TIMESTAMPDIFF` |
 | `v_resumen_departamentos` | Resume (`GROUP BY`) | Dirección, Administración | Plantilla y coste salarial por departamento, sin datos de ninguna persona |
-| `v_resumen_proyectos_estado` | Resume (`GROUP BY`) | Dirección | Número de proyectos e importe total por estado |
+| `v_resumen_evaluaciones_estado` | Resume (`GROUP BY`) | Dirección | Número de evaluaciones, importe total, nota media promedio y total de calificaciones por estado |
 | `v_importe_por_cliente` | Resume (`GROUP BY`) | Dirección | Cuánto factura cada cliente, sin ver su IBAN |
 | `v_mis_clientes` | Filtra filas por `CURRENT_USER()` (avanzado) | Comercial | Cada comercial ve solo los clientes que atiende él, sin su IBAN |
-| `v_proyectos_mis_clientes` | Filtra filas por `CURRENT_USER()` (avanzado) | Comercial | Cada comercial ve solo los proyectos de sus clientes, con su importe y estado |
+| `v_evaluaciones_mis_clientes` | Filtra filas por `CURRENT_USER()` (avanzado) | Comercial | Cada comercial ve solo las evaluaciones de sus clientes, con su obra, importe, estado y nota media |
 | `v_importe_mis_clientes` | Filtra filas por `CURRENT_USER()` y resume (avanzado) | Comercial | Importe total solo de los clientes de cada comercial |
-| `v_mis_proyectos` | Filtra filas por `CURRENT_USER()` (avanzado) | Técnico | Cada técnico ve solo los proyectos de los que es responsable |
+| `v_mis_evaluaciones` | Filtra filas por `CURRENT_USER()` (avanzado) | Evaluador | Cada evaluador ve solo las evaluaciones de las que es responsable, con la nota media de cada obra |
 
-En `v_mis_clientes` y `v_mis_proyectos` se compara el nombre de usuario de la conexión, `SUBSTRING_INDEX(CURRENT_USER(), '@', 1)`, con la parte local del email corporativo del empleado. Como los usuarios se llaman igual que la parte local del email (`elena.torres` ↔ `elena.torres@ryenyt-ejemplo.es`), cada persona ve únicamente sus filas sin necesidad de una vista por persona.
+En `v_mis_clientes` y `v_mis_evaluaciones` se compara el nombre de usuario de la conexión, `SUBSTRING_INDEX(CURRENT_USER(), '@', 1)`, con la parte local del email corporativo del empleado. Como los usuarios se llaman igual que la parte local del email (`elena.torres` ↔ `elena.torres@ryenyt-ejemplo.es`), cada persona ve únicamente sus filas sin necesidad de una vista por persona.
 
 ### Pregunta de la Tarea 3: ¿por qué las vistas son una capa de seguridad? ¿Qué significa `SQL SECURITY DEFINER`?
 
@@ -120,7 +120,7 @@ Las vistas son una capa de seguridad porque permiten dar acceso a **solo una par
 
 Script: [`sql/04_cambios_y_bajas.sql`](../sql/04_cambios_y_bajas.sql), con `SHOW GRANTS` antes y después de cada caso.
 
-1. **Cambio de puesto**: Pablo Navarro pasa de Comercial a Técnico. Se le retira el rol antiguo con `REVOKE 'rol_comercial'`, se le asigna `rol_tecnico`, se activa por defecto y se le asigna su primer proyecto (el de copias de seguridad en la nube). A partir de ese momento ya no puede consultar `v_mis_clientes` ni `v_proyectos_mis_clientes` (error de permisos) y sí `v_mis_proyectos`, donde aparece su proyecto.
+1. **Cambio de puesto**: Pablo Navarro pasa de Comercial a Evaluador musical. Se le retira el rol antiguo con `REVOKE 'rol_comercial'`, se le asigna `rol_evaluador`, se activa por defecto y se le asigna su primer encargo (la revisión de integridad del catálogo). A partir de ese momento ya no puede consultar `v_mis_clientes` ni `v_evaluaciones_mis_clientes` (error de permisos) y sí `v_mis_evaluaciones`, donde aparece su encargo.
 2. **Baja**: Hugo Moreno deja la empresa. Primero se bloquea su cuenta con `ALTER USER ... ACCOUNT LOCK` y se comprueba que no puede conectarse; después se elimina con `DROP USER`.
 
 ### Pregunta de la Tarea 4: ¿por qué bloquear la cuenta un tiempo antes de borrarla?
@@ -137,7 +137,7 @@ Evidencias a guardar en [`docs/capturas/`](capturas/) (sin contraseñas):
 - [ ] Desde un servidor web, la conexión a la RDS falla (captura del error).
 - [ ] Ninguna cuenta de persona tiene host `'%'` (consulta a `mysql.user` del script 02; los roles aparecen con host `'%'` pero con la cuenta bloqueada y no pueden iniciar sesión, y en RDS aparecerán además las cuentas del sistema, como `rdsadmin`, y el usuario maestro).
 - [ ] Ningún usuario de la empresa tiene `ALL PRIVILEGES` ni `WITH GRANT OPTION` (`SHOW GRANTS` de los scripts 02 y 04).
-- [ ] Nadie lee salarios ni IBAN directamente de las tablas: solo Administración, y a través de `v_nominas` (capturas de los errores al consultar `empleado` y `cliente` como comercial/técnico).
+- [ ] Nadie lee salarios ni IBAN directamente de las tablas: solo Administración, y a través de `v_nominas` (capturas de los errores al consultar `empleado` y `cliente` como comercial/evaluador).
 - [ ] Ninguna contraseña aparece en la documentación, capturas ni scripts `.sql`.
 - [ ] _(Nivel avanzado, opcional)_ `require_secure_transport` activado en el grupo de parámetros y demostración de que una conexión sin SSL se rechaza.
 

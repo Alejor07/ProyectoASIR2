@@ -12,7 +12,7 @@ USE ryenyt;
 
 -- ------------------------------------------------------------
 -- Caso 1: cambio de puesto
--- Pablo Navarro pasa de Comercial a Técnico.
+-- Pablo Navarro pasa de Comercial a Evaluador musical.
 -- ------------------------------------------------------------
 
 -- Permisos antes del cambio
@@ -21,23 +21,23 @@ SHOW GRANTS FOR 'pablo.navarro'@'10.0.1.50';
 -- Se le retira el rol antiguo y se le asigna el nuevo,
 -- activándolo por defecto.
 REVOKE 'rol_comercial' FROM 'pablo.navarro'@'10.0.1.50';
-GRANT 'rol_tecnico' TO 'pablo.navarro'@'10.0.1.50';
-SET DEFAULT ROLE 'rol_tecnico' TO 'pablo.navarro'@'10.0.1.50';
+GRANT 'rol_evaluador' TO 'pablo.navarro'@'10.0.1.50';
+SET DEFAULT ROLE 'rol_evaluador' TO 'pablo.navarro'@'10.0.1.50';
 
 -- Permisos después del cambio
 SHOW GRANTS FOR 'pablo.navarro'@'10.0.1.50';
 
--- Como técnico se le asigna su primer proyecto, para que su
--- vista v_mis_proyectos no salga vacía en la comprobación.
-UPDATE ryenyt.proyecto
+-- Como evaluador se le asigna su primer encargo, para que su
+-- vista v_mis_evaluaciones no salga vacía en la comprobación.
+UPDATE ryenyt.evaluacion
 SET id_empleado_responsable = 8   -- Pablo Navarro
-WHERE id_proyecto = 20;           -- Copias de seguridad del catálogo
+WHERE id_evaluacion = 20;         -- Respaldo del Catálogo
 
 -- Comprobación conectado como pablo.navarro:
---   SELECT CURRENT_ROLE();                  -- rol_tecnico
---   SELECT * FROM ryenyt.v_mis_proyectos; -- ahora sí, con su proyecto
+--   SELECT CURRENT_ROLE();                  -- rol_evaluador
+--   SELECT * FROM ryenyt.v_mis_evaluaciones; -- ahora sí, con su encargo
 --   SELECT * FROM ryenyt.v_mis_clientes;  -- ERROR: ya no es comercial
---   SELECT * FROM ryenyt.v_proyectos_mis_clientes; -- ERROR de permisos
+--   SELECT * FROM ryenyt.v_evaluaciones_mis_clientes; -- ERROR de permisos
 
 -- ------------------------------------------------------------
 -- Caso 2: baja de un empleado

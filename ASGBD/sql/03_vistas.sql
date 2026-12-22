@@ -6,12 +6,12 @@
 -- Tipos de vista que se cubren:
 --   a) Oculta columnas sensibles: v_empleados_contacto,
 --      v_clientes_sin_iban
---   b) Combina tablas con JOIN:  v_proyectos_detalle
+--   b) Combina tablas con JOIN:  v_evaluaciones_detalle
 --   c) Resume con GROUP BY:      v_resumen_departamentos,
---      v_resumen_proyectos_estado, v_importe_por_cliente
+--      v_resumen_evaluaciones_estado, v_importe_por_cliente
 --   d) Filtra filas según quién se conecta (nivel avanzado):
---      v_mis_clientes, v_proyectos_mis_clientes,
---      v_importe_mis_clientes, v_mis_proyectos
+--      v_mis_clientes, v_evaluaciones_mis_clientes,
+--      v_importe_mis_clientes, v_mis_evaluaciones
 -- Y una vista sensible solo para Administración: v_nominas.
 --
 -- SQL SECURITY DEFINER: la vista se ejecuta con los permisos de
@@ -24,7 +24,7 @@ USE ryenyt;
 
 -- ------------------------------------------------------------
 -- a1) Empleados sin datos sensibles (sin DNI, salario ni IBAN)
---     La usan Comercial y Técnico para saber a quién acudir.
+--     La usan Comercial y Evaluador para saber a quién acudir.
 -- ------------------------------------------------------------
 CREATE OR REPLACE
     SQL SECURITY DEFINER
@@ -61,24 +61,29 @@ FROM cliente c
 JOIN empleado e ON e.id_empleado = c.id_empleado_atencion;
 
 -- ------------------------------------------------------------
--- b) Proyectos con su cliente, responsable y departamento
+-- b) Evaluaciones con su obra, cliente, evaluador y departamento
 --    Solo la usan Administración y Dirección, que necesitan
---    la visión completa. Comercial y Técnico ven únicamente
+--    la visión completa. Comercial y Evaluador ven únicamente
 --    lo suyo, con las vistas filtradas por CURRENT_USER().
 -- ------------------------------------------------------------
 CREATE OR REPLACE
     SQL SECURITY DEFINER
-    VIEW v_proyectos_detalle AS
-SELECT p.id_proyecto,
-       p.nombre AS proyecto,
+    VIEW v_evaluaciones_detalle AS
+SELECT p.id_evaluacion,
+       p.titulo_obra,
+       p.tipo_obra,
+       p.artista,
+       p.genero,
        c.nombre_razon_social AS cliente,
-       CONCAT(e.nombre, ' ', e.apellidos) AS responsable,
+       CONCAT(e.nombre, ' ', e.apellidos) AS evaluador,
        d.nombre AS departamento,
        p.fecha_inicio,
        p.fecha_fin_prevista,
        p.importe,
-       p.estado
-FROM proyecto p
+       p.estado,
+       p.nota_media,
+       p.num_calificaciones
+FROM evaluacion p
 JOIN cliente c      ON c.id_cliente = p.id_cliente
 JOIN empleado e     ON e.id_empleado = p.id_empleado_responsable
 JOIN departamento d ON d.id_departamento = e.id_departamento;
@@ -120,20 +125,22 @@ LEFT JOIN empleado e ON e.id_departamento = d.id_departamento
 GROUP BY d.id_departamento, d.nombre;
 
 -- ------------------------------------------------------------
--- c2) Resumen de proyectos por estado
+-- c2) Resumen de evaluaciones por estado
 --     La usa Dirección para ver la carga de trabajo e importes.
 -- ------------------------------------------------------------
 CREATE OR REPLACE
     SQL SECURITY DEFINER
-    VIEW v_resumen_proyectos_estado AS
+    VIEW v_resumen_evaluaciones_estado AS
 SELECT estado,
-       COUNT(*) AS num_proyectos,
-       SUM(importe) AS importe_total
-FROM proyecto
+       COUNT(*) AS num_evaluaciones,
+       SUM(importe) AS importe_total,
+       ROUND(AVG(nota_media), 2) AS nota_media_promedio,
+       SUM(num_calificaciones) AS total_calificaciones
+FROM evaluacion
 GROUP BY estado;
 
 -- ------------------------------------------------------------
--- c3) Importe total de proyectos por cliente
+-- c3) Importe total de evaluaciones por cliente
 --     Solo la usa Dirección, sin ver datos bancarios.
 --     Comercial tiene la versión filtrada a sus clientes:
 --     v_importe_mis_clientes.
@@ -142,10 +149,10 @@ CREATE OR REPLACE
     SQL SECURITY DEFINER
     VIEW v_importe_por_cliente AS
 SELECT c.nombre_razon_social AS cliente,
-       COUNT(p.id_proyecto) AS num_proyectos,
+       COUNT(p.id_evaluacion) AS num_evaluaciones,
        COALESCE(SUM(p.importe), 0) AS importe_total
 FROM cliente c
-LEFT JOIN proyecto p ON p.id_cliente = c.id_cliente
+LEFT JOIN evaluacion p ON p.id_cliente = c.id_cliente
 GROUP BY c.id_cliente, c.nombre_razon_social;
 
 -- ------------------------------------------------------------
@@ -171,21 +178,24 @@ WHERE SUBSTRING_INDEX(CURRENT_USER(), '@', 1)
     = SUBSTRING_INDEX(e.email_corporativo, '@', 1);
 
 -- ------------------------------------------------------------
--- d2) Nivel avanzado: proyectos de los clientes de cada
---     comercial, solo los suyos.
+-- d2) Nivel avanzado: evaluaciones de los clientes de cada
+--     comercial, solo las suyas.
 -- ------------------------------------------------------------
 CREATE OR REPLACE
     SQL SECURITY DEFINER
-    VIEW v_proyectos_mis_clientes AS
-SELECT p.id_proyecto,
-       p.nombre AS proyecto,
+    VIEW v_evaluaciones_mis_clientes AS
+SELECT p.id_evaluacion,
+       p.titulo_obra,
+       p.tipo_obra,
+       p.artista,
        c.nombre_razon_social AS cliente,
-       CONCAT(r.nombre, ' ', r.apellidos) AS responsable,
+       CONCAT(r.nombre, ' ', r.apellidos) AS evaluador,
        p.fecha_inicio,
        p.fecha_fin_prevista,
        p.importe,
-       p.estado
-FROM proyecto p
+       p.estado,
+       p.nota_media
+FROM evaluacion p
 JOIN cliente c  ON c.id_cliente = p.id_cliente
 JOIN empleado a ON a.id_empleado = c.id_empleado_atencion
 JOIN empleado r ON r.id_empleado = p.id_empleado_responsable
@@ -200,29 +210,34 @@ CREATE OR REPLACE
     SQL SECURITY DEFINER
     VIEW v_importe_mis_clientes AS
 SELECT c.nombre_razon_social AS cliente,
-       COUNT(p.id_proyecto) AS num_proyectos,
+       COUNT(p.id_evaluacion) AS num_evaluaciones,
        COALESCE(SUM(p.importe), 0) AS importe_total
 FROM cliente c
 JOIN empleado a ON a.id_empleado = c.id_empleado_atencion
-LEFT JOIN proyecto p ON p.id_cliente = c.id_cliente
+LEFT JOIN evaluacion p ON p.id_cliente = c.id_cliente
 WHERE SUBSTRING_INDEX(CURRENT_USER(), '@', 1)
     = SUBSTRING_INDEX(a.email_corporativo, '@', 1)
 GROUP BY c.id_cliente, c.nombre_razon_social;
 
 -- ------------------------------------------------------------
--- d4) Nivel avanzado: cada técnico ve SOLO sus proyectos.
+-- d4) Nivel avanzado: cada evaluador ve SOLO sus evaluaciones.
 -- ------------------------------------------------------------
 CREATE OR REPLACE
     SQL SECURITY DEFINER
-    VIEW v_mis_proyectos AS
-SELECT p.id_proyecto,
-       p.nombre AS proyecto,
+    VIEW v_mis_evaluaciones AS
+SELECT p.id_evaluacion,
+       p.titulo_obra,
+       p.tipo_obra,
+       p.artista,
+       p.genero,
        c.nombre_razon_social AS cliente,
        p.fecha_inicio,
        p.fecha_fin_prevista,
        p.estado,
+       p.nota_media,
+       p.num_calificaciones,
        p.descripcion
-FROM proyecto p
+FROM evaluacion p
 JOIN cliente c  ON c.id_cliente = p.id_cliente
 JOIN empleado e ON e.id_empleado = p.id_empleado_responsable
 WHERE SUBSTRING_INDEX(CURRENT_USER(), '@', 1)
@@ -239,25 +254,25 @@ WHERE SUBSTRING_INDEX(CURRENT_USER(), '@', 1)
 GRANT SELECT ON ryenyt.v_nominas                  TO 'rol_administracion';
 GRANT SELECT ON ryenyt.v_empleados_contacto       TO 'rol_administracion';
 GRANT SELECT ON ryenyt.v_clientes_sin_iban        TO 'rol_administracion';
-GRANT SELECT ON ryenyt.v_proyectos_detalle        TO 'rol_administracion';
+GRANT SELECT ON ryenyt.v_evaluaciones_detalle        TO 'rol_administracion';
 GRANT SELECT ON ryenyt.v_resumen_departamentos    TO 'rol_administracion';
 
--- Comercial (solo sus clientes y los proyectos de esos clientes)
+-- Comercial (solo sus clientes y las evaluaciones de esos clientes)
 GRANT SELECT ON ryenyt.v_mis_clientes             TO 'rol_comercial';
-GRANT SELECT ON ryenyt.v_proyectos_mis_clientes   TO 'rol_comercial';
+GRANT SELECT ON ryenyt.v_evaluaciones_mis_clientes   TO 'rol_comercial';
 GRANT SELECT ON ryenyt.v_importe_mis_clientes     TO 'rol_comercial';
 GRANT SELECT ON ryenyt.v_empleados_contacto       TO 'rol_comercial';
 
--- Técnico (solo sus proyectos)
-GRANT SELECT ON ryenyt.v_mis_proyectos            TO 'rol_tecnico';
-GRANT SELECT ON ryenyt.v_empleados_contacto       TO 'rol_tecnico';
+-- Evaluador (solo sus evaluaciones)
+GRANT SELECT ON ryenyt.v_mis_evaluaciones            TO 'rol_evaluador';
+GRANT SELECT ON ryenyt.v_empleados_contacto       TO 'rol_evaluador';
 
--- Dirección (solo resúmenes y detalle de proyectos, sin datos
+-- Dirección (solo resúmenes y detalle de evaluaciones, sin datos
 -- personales ni bancarios)
 GRANT SELECT ON ryenyt.v_resumen_departamentos    TO 'rol_direccion';
-GRANT SELECT ON ryenyt.v_resumen_proyectos_estado TO 'rol_direccion';
+GRANT SELECT ON ryenyt.v_resumen_evaluaciones_estado TO 'rol_direccion';
 GRANT SELECT ON ryenyt.v_importe_por_cliente      TO 'rol_direccion';
-GRANT SELECT ON ryenyt.v_proyectos_detalle        TO 'rol_direccion';
+GRANT SELECT ON ryenyt.v_evaluaciones_detalle        TO 'rol_direccion';
 
 -- ------------------------------------------------------------
 -- Comprobación (con el usuario maestro)
@@ -265,17 +280,17 @@ GRANT SELECT ON ryenyt.v_proyectos_detalle        TO 'rol_direccion';
 SHOW FULL TABLES IN RyeNyt WHERE TABLE_TYPE LIKE 'VIEW';
 SHOW GRANTS FOR 'rol_administracion';
 SHOW GRANTS FOR 'rol_comercial';
-SHOW GRANTS FOR 'rol_tecnico';
+SHOW GRANTS FOR 'rol_evaluador';
 SHOW GRANTS FOR 'rol_direccion';
 
 -- Pruebas a hacer conectado como cada usuario (capturar):
 --   SELECT CURRENT_USER(), CURRENT_ROLE();
 --   SELECT * FROM ryenyt.v_mis_clientes;      -- como comercial
---   SELECT * FROM ryenyt.v_proyectos_mis_clientes; -- como comercial
---   SELECT * FROM ryenyt.v_mis_proyectos;     -- como técnico
+--   SELECT * FROM ryenyt.v_evaluaciones_mis_clientes; -- como comercial
+--   SELECT * FROM ryenyt.v_mis_evaluaciones;     -- como evaluador
 --   SELECT * FROM ryenyt.empleado;            -- debe dar ERROR
 --   SELECT * FROM ryenyt.cliente;             -- debe dar ERROR
---   SELECT * FROM ryenyt.proyecto;            -- debe dar ERROR
+--   SELECT * FROM ryenyt.evaluacion;            -- debe dar ERROR
 --   SELECT * FROM ryenyt.v_nominas;           -- solo administración
---   SELECT * FROM ryenyt.v_proyectos_detalle; -- solo administración
+--   SELECT * FROM ryenyt.v_evaluaciones_detalle; -- solo administración
 --                                               -- y dirección
