@@ -39,28 +39,6 @@ Alejo coordina además la integración: pie común con enlaces legales en todas 
 - [I. Autoauditoría](docs/I_autoauditoria.md)
 - [Evidencias](evidencias/) — capturas de las pruebas con F12
 
-## Estado actual (20 de diciembre de 2026)
-
-- [x] Web publicada en GitHub Pages con los bloques C, D, E y F: aviso
-  legal, privacidad, cookies con banner que bloquea la analítica
-  simulada hasta aceptar y formulario con primera capa y boletín
-  opcional.
-- [x] Bloques documentales A, B, G y H completos, con el CSV de 15
-  usuarios ficticios.
-- [x] Bloque I, autoauditoría, con la lista de comprobación y las
-  correcciones enlazadas a commits.
-- [ ] Tres capturas F12 del banner en `evidencias/` (Alejo).
-- [ ] Cerrar la revisión de la autoauditoría en clase con todo el
-  equipo y aplicar las correcciones que salgan.
-- [ ] Commits propios de cada responsable y confirmación del reparto
-  por todo el equipo.
-- [ ] Etiqueta `entrega-final` en el último commit y entrega del
-  enlace del repositorio por Teams.
-
-Los datos del titular de RyeNyt están confirmados y son los mismos en
-todos los módulos del proyecto; el formulario lleva boletín opcional y
-la analítica es simulada.
-
 ## Plan de trabajo seguido
 
 | Cuándo | Qué | Quién |
@@ -73,7 +51,6 @@ la analítica es simulada.
 
 ## Reglas de trabajo
 
-- Cada responsable sube su bloque con sus propios commits, repartidos a lo largo de las tres semanas. El historial de commits forma parte de la evaluación y la nota es individual.
 - Ningún dato personal real en archivos, capturas ni mensajes de commit.
 - Los textos legales deben coincidir entre sí y con lo que la web hace de verdad: mismos datos del titular en el aviso legal y en privacidad, mismos tratamientos en el registro y en privacidad, y mismas cookies en la política y en el banner.
 - En la revisión final, cualquier miembro debe poder explicar cualquier bloque, también el JavaScript del banner.
