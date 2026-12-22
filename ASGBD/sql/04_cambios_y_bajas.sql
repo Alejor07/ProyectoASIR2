@@ -1,5 +1,5 @@
 -- ============================================================
--- ASGBD · Tarea 4: cambios de puesto y bajas
+-- ASGBD · Tarea 4: cambios de rol y bajas de cuentas
 -- Ejecutar DESPUÉS de 02_roles_y_usuarios.sql y 03_vistas.sql,
 -- con el usuario maestro. Es un script de demostración: se
 -- ejecuta una vez (para repetirlo hay que volver a crear los
@@ -11,8 +11,8 @@
 USE ryenyt;
 
 -- ------------------------------------------------------------
--- Caso 1: cambio de puesto
--- Pablo Navarro pasa de Comercial a Evaluador musical.
+-- Caso 1: cambio de rol
+-- Pablo Navarro pasa de Soporte a Moderación.
 -- ------------------------------------------------------------
 
 -- Permisos antes del cambio
@@ -20,30 +20,29 @@ SHOW GRANTS FOR 'pablo.navarro'@'10.0.1.50';
 
 -- Se le retira el rol antiguo y se le asigna el nuevo,
 -- activándolo por defecto.
-REVOKE 'rol_comercial' FROM 'pablo.navarro'@'10.0.1.50';
-GRANT 'rol_evaluador' TO 'pablo.navarro'@'10.0.1.50';
-SET DEFAULT ROLE 'rol_evaluador' TO 'pablo.navarro'@'10.0.1.50';
+REVOKE 'rol_soporte' FROM 'pablo.navarro'@'10.0.1.50';
+GRANT 'rol_moderacion' TO 'pablo.navarro'@'10.0.1.50';
+SET DEFAULT ROLE 'rol_moderacion' TO 'pablo.navarro'@'10.0.1.50';
 
 -- Permisos después del cambio
 SHOW GRANTS FOR 'pablo.navarro'@'10.0.1.50';
 
--- Como evaluador se le asigna su primer encargo, para que su
--- vista v_mis_evaluaciones no salga vacía en la comprobación.
-UPDATE ryenyt.evaluacion
-SET id_empleado_responsable = 8   -- Pablo Navarro
-WHERE id_evaluacion = 20;         -- Respaldo del Catálogo
+-- Se le asigna el reporte pendiente nº 8 para que su vista
+-- v_mis_reportes no salga vacía en la comprobación.
+UPDATE ryenyt.reporte
+SET moderador_asignado = 'pablo.navarro'
+WHERE id_reporte = 8;
 
 -- Comprobación conectado como pablo.navarro:
---   SELECT CURRENT_ROLE();                  -- rol_evaluador
---   SELECT * FROM ryenyt.v_mis_evaluaciones; -- ahora sí, con su encargo
---   SELECT * FROM ryenyt.v_mis_clientes;  -- ERROR: ya no es comercial
---   SELECT * FROM ryenyt.v_evaluaciones_mis_clientes; -- ERROR de permisos
+--   SELECT CURRENT_ROLE();                      -- rol_moderacion
+--   SELECT * FROM ryenyt.v_mis_reportes;        -- ahora sí, con el reporte 8
+--   SELECT * FROM ryenyt.v_usuarios_soporte;    -- ERROR: ya no es soporte
 
 -- ------------------------------------------------------------
--- Caso 2: baja de un empleado
--- Hugo Moreno deja la empresa. Primero se bloquea su cuenta
--- (ACCOUNT LOCK) y, tras comprobar que no puede conectarse,
--- se elimina (DROP USER).
+-- Caso 2: baja de una cuenta de equipo
+-- Hugo Moreno deja el equipo de moderación. Primero se bloquea
+-- su cuenta (ACCOUNT LOCK) y, tras comprobar que no puede
+-- conectarse, se elimina (DROP USER).
 -- Bloquear antes de borrar permite, si hay un error o una
 -- revisión pendiente, reactivar la cuenta sin perderla, y
 -- corta el acceso de inmediato mientras se decide.
@@ -77,8 +76,8 @@ ORDER BY user, host;
 -- Comprobación final de seguridad (Tarea 5, parte de cuentas)
 -- ------------------------------------------------------------
 
--- Ningún usuario de la empresa tiene ALL PRIVILEGES ni
--- WITH GRANT OPTION, y ninguna cuenta de persona usa host '%'.
+-- Ningún usuario tiene ALL PRIVILEGES ni WITH GRANT OPTION,
+-- y ninguna cuenta de persona usa host '%'.
 SHOW GRANTS FOR 'marta.vidal'@'10.0.1.50';
 SHOW GRANTS FOR 'elena.torres'@'10.0.1.50';
 SHOW GRANTS FOR 'pablo.navarro'@'10.0.1.50';

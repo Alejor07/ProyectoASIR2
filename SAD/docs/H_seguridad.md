@@ -26,13 +26,13 @@ Si ocurre una violación de la seguridad de los datos personales, RyeNyt la noti
 
 ## 2. Control de acceso a la base de datos
 
-La base de datos interna de RyeNyt —departamentos, empleados, clientes musicales y proyectos— se protege con el diseño del módulo ASGBD, que es la aplicación práctica del mínimo privilegio:
+La base de datos de la aplicación de RyeNyt —`usuario`, `calificacion` y `reporte`, con referencias a obras de una API musical externa y sin tablas de empleados ni clientes B2B— se protege con el diseño del módulo ASGBD, que es la aplicación práctica del mínimo privilegio:
 
-- **Un rol por función:** Administración, Comercial, Técnico y Dirección, cada uno con sus usuarios con nombre de persona y el rol activado por defecto.
-- **Lectura solo sobre vistas:** nadie lee las tablas directamente. Las vistas ocultan columnas sensibles —salarios, DNI e IBAN— y filtran filas, de modo que cada comercial ve solo sus clientes y cada técnico solo sus proyectos.
-- **Escritura limitada por columnas:** por ejemplo, Comercial no puede modificar el NIF/CIF ni el IBAN de un cliente, y Técnico solo actualiza el estado y la descripción de sus proyectos.
+- **Un rol por función:** Administración (`rol_administracion`), Soporte (`rol_soporte`), Moderación (`rol_moderacion`) y Analítica (`rol_analitica`), cada uno con sus cuentas de acceso en MySQL y el rol activado por defecto.
+- **Lectura solo sobre vistas:** nadie lee las tablas directamente. Las vistas ocultan columnas sensibles (`email` y `password_hash`, que nunca se expone) y filtran filas, de modo que cada moderador ve solo sus reportes asignados (`v_mis_reportes`) y Analítica solo consulta resúmenes agregados.
+- **Escritura limitada por columnas:** por ejemplo, Soporte solo puede actualizar `estado` y `plan` en `usuario`, y Moderación solo actualiza `estado_moderacion` en `calificacion` y `estado`/`detalle` en `reporte`.
 - **Sin permisos totales:** ningún usuario tiene `ALL PRIVILEGES` ni `WITH GRANT OPTION`, y nadie tiene `DELETE`.
-- **Cambios y bajas controlados:** al cambiar de puesto se revocan los roles antiguos y al dejar la empresa la cuenta se bloquea primero y se elimina después, mostrando los permisos antes y después con `SHOW GRANTS`.
+- **Cambios y bajas controlados:** al cambiar de rol se revocan los roles antiguos y al dar de baja una cuenta se bloquea primero (`ACCOUNT LOCK`) y se elimina después (`DROP USER`), mostrando los permisos antes y después con `SHOW GRANTS`.
 - **Acceso restringido por origen:** los usuarios de la base de datos solo pueden conectarse desde la máquina de administración, no desde cualquier sitio.
 
 La matriz completa de permisos está en la memoria del módulo ASGBD.
@@ -76,5 +76,5 @@ Resumen de las medidas de seguridad de cada tratamiento del [registro del bloque
 | Boletín | Lista con acceso restringido, baja inmediata y enlace de baja en cada envío |
 | Seguridad de la web | Registros de 90 días con acceso solo para Plataforma y Datos |
 | Analítica | Cookie bloqueada hasta el consentimiento, retirada fácil y analítica simulada sin envío externo |
-| Clientes y proyectos | Base de datos en subred privada, vistas que ocultan el IBAN y mínimo privilegio |
-| Empleados y nóminas | Solo Administración ve salarios e IBAN, mediante vistas; nadie más accede a esos datos |
+| Clientes y proyectos | Gestión separada de la BD de la aplicación, acceso restringido y mínimo privilegio |
+| Empleados y nóminas | Solo Administración accede a salarios e IBAN; no se almacenan en la BD MySQL de ASGBD |

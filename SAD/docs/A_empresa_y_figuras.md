@@ -6,7 +6,7 @@
 
 **RyeNyt** es una aplicación de calificación de música. Los usuarios registrados puntúan canciones y álbumes, escriben reseñas, consultan los rankings de la comunidad y descubren música nueva a partir de las valoraciones de otros usuarios con gustos parecidos.
 
-Además del servicio a usuarios, RyeNyt ofrece a sellos discográficos, artistas, festivales, salas de conciertos y medios musicales fichas verificadas, informes agregados de calificaciones y campañas de descubrimiento de artistas. Esos clientes son las empresas que aparecen en la base de datos interna del módulo ASGBD.
+Además del servicio a usuarios, RyeNyt ofrece a sellos discográficos, artistas, festivales, salas de conciertos y medios musicales fichas verificadas, informes agregados de calificaciones y campañas de descubrimiento de artistas. La base de datos de la aplicación del módulo ASGBD se centra exclusivamente en los datos propios de RyeNyt (usuarios con minimización, calificaciones y reportes de moderación), mientras que el catálogo musical se consulta mediante una API externa.
 
 | Dato | Valor |
 |---|---|
@@ -22,7 +22,7 @@ Además del servicio a usuarios, RyeNyt ofrece a sellos discográficos, artistas
 
 Estos mismos datos son los que aparecen en el [aviso legal](../aviso-legal.html) y en la [política de privacidad](../privacidad.html), para que la información sea coherente en todo el repositorio.
 
-La empresa se organiza en cinco departamentos: Plataforma y Datos, Desarrollo, Comercial y Alianzas, Administración y Dirección. La estructura interna, los empleados y los clientes se detallan en la base de datos del módulo ASGBD.
+La empresa se organiza por funciones operativas: Administración, Soporte, Moderación y Analítica (reflejadas en los roles de la base de datos del módulo ASGBD).
 
 ### Qué datos personales trata RyeNyt
 
@@ -33,7 +33,7 @@ De forma resumida, RyeNyt trata estos datos personales:
 - **Boletín:** correo electrónico de quien se suscribe voluntariamente.
 - **Seguridad de la web:** dirección IP, fecha, página visitada y navegador, en los registros del servidor.
 - **Analítica:** identificador de cookie y navegación, solo si el usuario acepta las cookies de analítica.
-- **Gestión interna:** datos de empleados (incluidos salario e IBAN de nómina) y de clientes de empresa, en la base de datos interna.
+- **Gestión interna:** en la base de datos de ASGBD solo se guardan los datos mínimos de los usuarios de la aplicación (`usuario`, `calificacion` y `reporte`), sin almacenar tablas de empleados, nóminas, DNI ni IBAN.
 
 El detalle de cada tratamiento, con su base legal y plazo de conservación, está en el [registro de tratamientos](B_registro_tratamientos.md) (bloque B) y en la [política de privacidad](../privacidad.html) (bloque D).
 

@@ -16,8 +16,8 @@ Antes de registrar los tratamientos conviene saber qué datos entran en RyeNyt, 
 | Nombre, correo y mensaje | Artistas, sellos y medios | Formulario de contacto de la web | Buzón de contacto | Responder consultas y valorar colaboraciones |
 | IP, fecha, página y navegador | Visitantes de la web | Registros automáticos del servidor | Registros de GitHub Pages / AWS | Seguridad y detección de ataques |
 | Identificador de cookie y navegación | Visitantes que aceptan | Cookie de analítica, solo con consentimiento | Navegador del visitante | Contar visitas de forma agregada |
-| DNI, salario, IBAN de nómina | Empleados | Contrato laboral | Base de datos interna (ASGBD) | Nóminas y gestión de personal |
-| Contacto, NIF/CIF e IBAN de empresa | Clientes musicales | Contrato comercial | Base de datos interna (ASGBD) | Facturación y gestión de proyectos |
+| DNI, salario, IBAN de nómina | Empleados | Contrato laboral | Gestión laboral externa (no en MySQL de ASGBD) | Nóminas y gestión de personal |
+| Contacto, NIF/CIF e IBAN de empresa | Clientes musicales | Contrato comercial | Gestión comercial/fiscal externa (no en MySQL de ASGBD) | Facturación y gestión de proyectos |
 
 No se tratan categorías especiales de datos (salud, ideología, religión, datos biométricos, etc.) ni datos de menores de forma consciente: el registro en la aplicación exige tener al menos 14 años, la edad que fija el artículo 7 LOPDGDD para consentir por uno mismo en servicios de la sociedad de la información.
 
@@ -83,22 +83,22 @@ No se tratan categorías especiales de datos (salud, ideología, religión, dato
 - **Fines:** gestionar la relación comercial con sellos, artistas, festivales y medios: contratos, facturación y proyectos contratados.
 - **Base legal:** ejecución del contrato y obligación legal fiscal y contable (art. 6.1.b y 6.1.c RGPD).
 - **Interesados:** personas de contacto de los clientes de empresa.
-- **Datos:** nombre o razón social, NIF/CIF, correo, teléfono, dirección, IBAN y forma de pago, en la base de datos interna del módulo ASGBD.
+- **Datos:** nombre o razón social, NIF/CIF, correo, teléfono, dirección, IBAN y forma de pago, en la gestión comercial/fiscal interna (separada de la base de datos de la aplicación de ASGBD).
 - **Destinatarios:** asesoría fiscal y entidades bancarias, cuando sea necesario para facturar y cobrar.
 - **Transferencias internacionales:** no previstas; la base de datos interna se aloja en AWS en subred privada.
 - **Conservación:** mientras dure la relación comercial y después los plazos legales de conservación fiscal y contable.
-- **Medidas de seguridad:** base de datos sin acceso desde Internet, roles con mínimo privilegio y vistas que ocultan el IBAN a quien no lo necesita (ASGBD).
+- **Medidas de seguridad:** separación respecto a la base de datos de la aplicación, acceso restringido y mínimo privilegio.
 
 ### Tratamiento 7 · Empleados y nóminas
 
 - **Fines:** gestionar contratos, nóminas y la organización interna.
 - **Base legal:** ejecución del contrato laboral y obligación legal (art. 6.1.b y 6.1.c RGPD).
 - **Interesados:** empleados de ryenyt.
-- **Datos:** nombre y apellidos, DNI/NIE, correo corporativo, teléfono, puesto, fecha de alta, salario mensual e IBAN de nómina, en la base de datos interna del módulo ASGBD.
+- **Datos:** nombre y apellidos, DNI/NIE, correo corporativo, teléfono, puesto, fecha de alta, salario mensual e IBAN de nómina, en la gestión laboral interna (no se almacenan en la base de datos MySQL de ASGBD).
 - **Destinatarios:** asesoría laboral, Seguridad Social, Hacienda y entidad bancaria pagadora.
 - **Transferencias internacionales:** no previstas.
 - **Conservación:** mientras dure la relación laboral y después los plazos legales aplicables.
-- **Medidas de seguridad:** solo Administración accede a salarios e IBAN, mediante vistas; el resto de funciones no los ve (ASGBD).
+- **Medidas de seguridad:** acceso restringido exclusivamente a Administración; fuera de la base de datos de la aplicación.
 
 ## 3. Base de datos de clientes ficticios (CSV)
 

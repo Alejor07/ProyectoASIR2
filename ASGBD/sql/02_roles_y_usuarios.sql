@@ -23,13 +23,13 @@
 USE ryenyt;
 
 -- ------------------------------------------------------------
--- 1. Un rol por función de la empresa
+-- 1. Un rol por función de la plataforma RyeNyt
 -- ------------------------------------------------------------
 CREATE ROLE IF NOT EXISTS
     'rol_administracion',
-    'rol_comercial',
-    'rol_evaluador',
-    'rol_direccion';
+    'rol_soporte',
+    'rol_moderacion',
+    'rol_analitica';
 
 -- ------------------------------------------------------------
 -- 2. Permisos de escritura de cada rol (mínimo privilegio)
@@ -41,41 +41,38 @@ CREATE ROLE IF NOT EXISTS
 --    de un UPDATE. Ese permiso no permite ver ningún dato.
 -- ------------------------------------------------------------
 
--- Administración: da de alta y modifica departamentos, empleados
--- (incluidos salario e IBAN de nómina) y clientes.
-GRANT INSERT, UPDATE ON ryenyt.departamento TO 'rol_administracion';
-GRANT INSERT, UPDATE ON ryenyt.empleado     TO 'rol_administracion';
-GRANT INSERT, UPDATE ON ryenyt.cliente      TO 'rol_administracion';
-GRANT SELECT (id_departamento) ON ryenyt.departamento TO 'rol_administracion';
-GRANT SELECT (id_empleado)     ON ryenyt.empleado     TO 'rol_administracion';
-GRANT SELECT (id_cliente)      ON ryenyt.cliente      TO 'rol_administracion';
+-- Administración: da de alta y actualiza cuentas de usuario (sin
+-- modificar password_hash ni fecha_alta) y asigna moderadores en
+-- los reportes.
+GRANT INSERT ON ryenyt.usuario TO 'rol_administracion';
+GRANT UPDATE (nombre_usuario, email, plan, genero_favorito, estado)
+    ON ryenyt.usuario TO 'rol_administracion';
+GRANT UPDATE (moderador_asignado, estado)
+    ON ryenyt.reporte TO 'rol_administracion';
+GRANT SELECT (id_usuario) ON ryenyt.usuario TO 'rol_administracion';
+GRANT SELECT (id_reporte) ON ryenyt.reporte TO 'rol_administracion';
 
--- Comercial: da de alta clientes musicales y encargos de
--- evaluación y actualiza sus datos.
--- En cliente no puede modificar el NIF/CIF ni el IBAN ya registrados.
-GRANT INSERT ON ryenyt.cliente TO 'rol_comercial';
-GRANT UPDATE (nombre_razon_social, email, telefono, direccion,
-              forma_pago, id_empleado_atencion)
-    ON ryenyt.cliente TO 'rol_comercial';
-GRANT INSERT, UPDATE ON ryenyt.evaluacion TO 'rol_comercial';
-GRANT SELECT (id_cliente)  ON ryenyt.cliente  TO 'rol_comercial';
-GRANT SELECT (id_evaluacion) ON ryenyt.evaluacion TO 'rol_comercial';
+-- Soporte: atiende incidencias de cuentas y solicitudes RGPD;
+-- solo puede cambiar el estado y el plan de un usuario.
+GRANT UPDATE (estado, plan) ON ryenyt.usuario TO 'rol_soporte';
+GRANT SELECT (id_usuario)   ON ryenyt.usuario TO 'rol_soporte';
 
--- Evaluador musical: solo actualiza el avance y la nota de
--- las evaluaciones que lleva; no puede crear encargos ni
--- tocar importes.
-GRANT UPDATE (estado, fecha_fin_prevista, nota_media,
-              num_calificaciones, descripcion)
-    ON ryenyt.evaluacion TO 'rol_evaluador';
-GRANT SELECT (id_evaluacion) ON ryenyt.evaluacion TO 'rol_evaluador';
+-- Moderación: revisa los reportes asignados y actualiza el estado
+-- de moderación de las calificaciones (p. ej. ocultar spam o
+-- calificaciones falsas). No puede editar textos, notas ni usuarios.
+GRANT UPDATE (estado_moderacion) ON ryenyt.calificacion TO 'rol_moderacion';
+GRANT UPDATE (estado, detalle)   ON ryenyt.reporte      TO 'rol_moderacion';
+GRANT SELECT (id_calificacion)   ON ryenyt.calificacion TO 'rol_moderacion';
+GRANT SELECT (id_reporte)        ON ryenyt.reporte      TO 'rol_moderacion';
 
--- Dirección: sin permisos de escritura. Solo consulta los resúmenes
--- que se le conceden en 03_vistas.sql.
+-- Analítica: sin permisos de escritura. Solo consulta rankings y
+-- resúmenes agregados que se le conceden en 03_vistas.sql.
 
 -- ------------------------------------------------------------
--- 3. Usuarios (al menos uno por función, con nombre de persona)
---    Se incluyen además dos usuarios para demostrar en
---    04_cambios_y_bajas.sql un cambio de puesto (Pablo Navarro)
+-- 3. Cuentas de equipo en MySQL (al menos una por función)
+--    Son cuentas de acceso a la BD, no filas de ninguna tabla
+--    de empleados. Se incluyen dos cuentas para demostrar en
+--    04_cambios_y_bajas.sql un cambio de rol (Pablo Navarro)
 --    y una baja (Hugo Moreno).
 -- ------------------------------------------------------------
 CREATE USER IF NOT EXISTS 'marta.vidal'@'10.0.1.50'
@@ -92,35 +89,35 @@ CREATE USER IF NOT EXISTS 'alvaro.campos'@'10.0.1.50'
     IDENTIFIED BY RANDOM PASSWORD;
 
 -- ------------------------------------------------------------
--- 4. Asignar a cada usuario el rol de su función y activarlo
+-- 4. Asignar a cada cuenta el rol de su función y activarlo
 --    por defecto al conectarse (SET DEFAULT ROLE)
 -- ------------------------------------------------------------
 GRANT 'rol_administracion' TO 'marta.vidal'@'10.0.1.50';
 SET DEFAULT ROLE 'rol_administracion' TO 'marta.vidal'@'10.0.1.50';
 
-GRANT 'rol_comercial' TO 'elena.torres'@'10.0.1.50';
-SET DEFAULT ROLE 'rol_comercial' TO 'elena.torres'@'10.0.1.50';
+GRANT 'rol_soporte' TO 'elena.torres'@'10.0.1.50';
+SET DEFAULT ROLE 'rol_soporte' TO 'elena.torres'@'10.0.1.50';
 
-GRANT 'rol_comercial' TO 'pablo.navarro'@'10.0.1.50';
-SET DEFAULT ROLE 'rol_comercial' TO 'pablo.navarro'@'10.0.1.50';
+GRANT 'rol_soporte' TO 'pablo.navarro'@'10.0.1.50';
+SET DEFAULT ROLE 'rol_soporte' TO 'pablo.navarro'@'10.0.1.50';
 
-GRANT 'rol_evaluador' TO 'lucia.martin'@'10.0.1.50';
-SET DEFAULT ROLE 'rol_evaluador' TO 'lucia.martin'@'10.0.1.50';
+GRANT 'rol_moderacion' TO 'lucia.martin'@'10.0.1.50';
+SET DEFAULT ROLE 'rol_moderacion' TO 'lucia.martin'@'10.0.1.50';
 
-GRANT 'rol_evaluador' TO 'hugo.moreno'@'10.0.1.50';
-SET DEFAULT ROLE 'rol_evaluador' TO 'hugo.moreno'@'10.0.1.50';
+GRANT 'rol_moderacion' TO 'hugo.moreno'@'10.0.1.50';
+SET DEFAULT ROLE 'rol_moderacion' TO 'hugo.moreno'@'10.0.1.50';
 
-GRANT 'rol_direccion' TO 'alvaro.campos'@'10.0.1.50';
-SET DEFAULT ROLE 'rol_direccion' TO 'alvaro.campos'@'10.0.1.50';
+GRANT 'rol_analitica' TO 'alvaro.campos'@'10.0.1.50';
+SET DEFAULT ROLE 'rol_analitica' TO 'alvaro.campos'@'10.0.1.50';
 
 -- ------------------------------------------------------------
--- 5. Comprobación: permisos de cada rol y de cada usuario
+-- 5. Comprobación: permisos de cada rol y de cada cuenta
 --    (capturar para las evidencias, sin contraseñas)
 -- ------------------------------------------------------------
 SHOW GRANTS FOR 'rol_administracion';
-SHOW GRANTS FOR 'rol_comercial';
-SHOW GRANTS FOR 'rol_evaluador';
-SHOW GRANTS FOR 'rol_direccion';
+SHOW GRANTS FOR 'rol_soporte';
+SHOW GRANTS FOR 'rol_moderacion';
+SHOW GRANTS FOR 'rol_analitica';
 
 SHOW GRANTS FOR 'marta.vidal'@'10.0.1.50';
 SHOW GRANTS FOR 'elena.torres'@'10.0.1.50';
