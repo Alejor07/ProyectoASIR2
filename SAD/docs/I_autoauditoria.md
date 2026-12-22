@@ -70,9 +70,10 @@ correcciones aplicadas enlazadas a sus commits.
   casillas premarcadas.
 - [x] Retirada o cambio del consentimiento desde «Configurar cookies»
   en el pie de todas las páginas y desde la política de cookies.
-- [ ] Tres capturas F12 en `evidencias/`: antes de aceptar no existe
+- [x] Tres capturas F12 en `evidencias/` (`Sincookies.png`,
+  `Nocookies.png` y `Sicookies.png`): antes de aceptar no existe
   `_ryenyt_analytics`, tras rechazar sigue sin existir y tras aceptar
-  aparece. **Pendiente: las hace Alejo.**
+  aparece. 
 
 ### F. Formulario
 
@@ -118,6 +119,3 @@ y los bloques documentales A, B, G y H
 y
 [db69b3a](https://github.com/Alejor07/ProyectoASIR2/commit/db69b3a52f6cb3024dd6be62c6526f7900eeca0b)).
 
-## Pendiente antes de la entrega
-
-- [ ] Las tres capturas F12 del banner en `evidencias/` (Alejo).
